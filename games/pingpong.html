@@ -1136,42 +1136,46 @@ document.addEventListener("keyup", function(event) {
 });
 
 
-// Mobile controls
+
+// Mobile Touch Controls - Fixed
 
 function setupMobileButton(button, direction) {
 
-    button.addEventListener("pointerdown", function(event) {
+    if (!button) return;
 
+    button.style.touchAction = "none";
+    button.style.userSelect = "none";
+    button.style.webkitUserSelect = "none";
+
+    function press(event) {
         event.preventDefault();
+
+        if (!gameRunning) return;
+
+        if (button.setPointerCapture) {
+            button.setPointerCapture(event.pointerId);
+        }
 
         if (direction === "up") {
             upPressed = true;
+            downPressed = false;
         }
 
         if (direction === "down") {
             downPressed = true;
-        }
-
-    });
-
-    function release() {
-
-        if (direction === "up") {
             upPressed = false;
         }
-
-        if (direction === "down") {
-            downPressed = false;
-        }
-
     }
 
+    function release() {
+        upPressed = false;
+        downPressed = false;
+    }
+
+    button.addEventListener("pointerdown", press);
     button.addEventListener("pointerup", release);
-
-    button.addEventListener("pointerleave", release);
-
     button.addEventListener("pointercancel", release);
-
+    button.addEventListener("lostpointercapture", release);
 }
 
 setupMobileButton(
@@ -1184,6 +1188,10 @@ setupMobileButton(
     "down"
 );
 
+window.addEventListener("blur", function() {
+    upPressed = false;
+    downPressed = false;
+});
 
 // Buttons
 
