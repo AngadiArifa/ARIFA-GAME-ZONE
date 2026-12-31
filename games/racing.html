@@ -965,7 +965,7 @@ function stopMobileMove() {
 window.addEventListener("blur", stopMobileMove);
       key === "d" ||
         key === " "
-    ) {
+    {
         event.preventDefault();
     }
 
@@ -986,41 +986,59 @@ window.addEventListener("blur", stopMobileMove);
         }
     }
 
-});
+};
 
 
 
-// End game
+// =====================================
+// END GAME
+// Game over hone par score save karna
+// =====================================
 
 function endGame() {
+
     gameRunning = false;
     gameOver = true;
 
     cancelAnimationFrame(animationId);
     stopMobileMove();
 
+    // Best score update karna
     if (score > bestScore) {
+
         bestScore = score;
+
         bestElement.textContent = bestScore;
 
         try {
-            localStorage.setItem("arifaBestRacingScore", bestScore);
+            localStorage.setItem(
+                "arifaBestRacingScore",
+                bestScore
+            );
         } catch (error) {
             console.log("Could not save best score.");
         }
     }
 
+    // Leaderboard score save karna
     saveLeaderboardScore();
 
-    statusElement.textContent = "Game Over! Your score: " + score;
+    statusElement.textContent =
+        "Game Over! Your score: " + score;
+
     startBtn.textContent = "Play Again";
 
     drawGame();
 }
 
-// Keyboard controls
+
+// =====================================
+// KEYBOARD CONTROLS
+// Laptop keyboard se car move karna
+// =====================================
 
 document.addEventListener("keydown", function(event) {
+
     const key = event.key.toLowerCase();
 
     if (
@@ -1042,22 +1060,32 @@ document.addEventListener("keydown", function(event) {
     }
 
     if (key === " ") {
+
         if (gameRunning) {
             pauseGame();
         } else if (!gameOver) {
             startGame();
         }
+
     }
+
 });
 
-// Mobile Touch Controls
+
+// =====================================
+// MOBILE TOUCH CONTROLS
+// Phone buttons se car move karna
+// =====================================
 
 const leftBtn = document.getElementById("leftBtn");
 const rightBtn = document.getElementById("rightBtn");
 
 let touchMoveInterval = null;
 
+
+// Mobile button press hone par car move karna
 function startMobileMove(direction, event) {
+
     event.preventDefault();
 
     stopMobileMove();
@@ -1067,49 +1095,79 @@ function startMobileMove(direction, event) {
     movePlayer(direction);
 
     touchMoveInterval = setInterval(function() {
+
         if (gameRunning) {
+
             movePlayer(direction);
-            drawGame();
+
         } else {
+
             stopMobileMove();
+
         }
+
     }, 55);
+
 }
 
+
+// Button release hone par car rokna
 function stopMobileMove() {
+
     if (touchMoveInterval !== null) {
+
         clearInterval(touchMoveInterval);
+
         touchMoveInterval = null;
+
     }
+
 }
 
+
+// Mobile buttons setup karna
 function setupTouchButton(button, direction) {
+
+    if (!button) return;
+
     button.style.touchAction = "none";
     button.style.userSelect = "none";
     button.style.webkitUserSelect = "none";
 
     button.addEventListener("pointerdown", function(event) {
+
         if (button.setPointerCapture) {
             button.setPointerCapture(event.pointerId);
         }
 
         startMobileMove(direction, event);
+
     });
 
     button.addEventListener("pointerup", stopMobileMove);
+
     button.addEventListener("pointercancel", stopMobileMove);
+
     button.addEventListener("lostpointercapture", stopMobileMove);
+
 }
 
+
+// Dono mobile buttons activate karna
 setupTouchButton(leftBtn, "left");
 setupTouchButton(rightBtn, "right");
 
+
+// Window se bahar jaane par movement rokna
 window.addEventListener("blur", stopMobileMove);
 
 document.addEventListener("visibilitychange", function() {
-    if (document.hidden) stopMobileMove();
-});
 
+    if (document.hidden) {
+        stopMobileMove();
+    }
+
+});
 // Button events
 
 startBtn.addEventListener("click", startGame);
