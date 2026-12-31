@@ -911,21 +911,59 @@ function endGame() {
 
     startBtn.textContent = "Play Again";
 
-    drawGame();
+  
+// Mobile Touch Controls
+
+const leftBtn = document.getElementById("leftBtn");
+const rightBtn = document.getElementById("rightBtn");
+
+let touchMoveInterval = null;
+
+function startMobileMove(direction, event) {
+    event.preventDefault();
+
+    stopMobileMove();
+
+    if (!gameRunning) return;
+
+    movePlayer(direction);
+
+    touchMoveInterval = setInterval(function() {
+        if (gameRunning) {
+            movePlayer(direction);
+        } else {
+            stopMobileMove();
+        }
+    }, 45);
 }
 
+function stopMobileMove() {
+    if (touchMoveInterval !== null) {
+        clearInterval(touchMoveInterval);
+        touchMoveInterval = null;
+    }
+}
 
-// Keyboard controls
+[leftBtn, rightBtn].forEach(button => {
 
-document.addEventListener("keydown", function(event) {
+    button.style.touchAction = "none";
 
-    const key = event.key.toLowerCase();
+    button.addEventListener("pointerdown", function(event) {
+        button.setPointerCapture(event.pointerId);
 
-    if (
-        key === "arrowleft" ||
-        key === "arrowright" ||
-        key === "a" ||
-        key === "d" ||
+        startMobileMove(
+            button === leftBtn ? "left" : "right",
+            event
+        );
+    });
+
+    button.addEventListener("pointerup", stopMobileMove);
+    button.addEventListener("pointercancel", stopMobileMove);
+    button.addEventListener("lostpointercapture", stopMobileMove);
+});
+
+window.addEventListener("blur", stopMobileMove);
+      key === "d" ||
         key === " "
     ) {
         event.preventDefault();
