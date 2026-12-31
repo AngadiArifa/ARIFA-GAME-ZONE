@@ -269,6 +269,27 @@ footer {
         padding-top: 35px;
     }
 }
+/* Mobile Racing Controls */
+@media (max-width: 768px), (pointer: coarse) {
+    .mobile-controls {
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+        gap: 25px;
+        margin: 20px auto;
+        visibility: visible !important;
+    }
+
+    #leftBtn,
+    #rightBtn {
+        display: block !important;
+        width: 65px;
+        height: 55px;
+        font-size: 24px;
+        touch-action: none;
+        cursor: pointer;
+    }
+}
 </style>
 </head>
 
