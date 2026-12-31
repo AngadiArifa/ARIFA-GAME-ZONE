@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Paper Scissors | ARIFA GAME ZONE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #100D18;
+    color: #F7F1E8;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    background: #08070C;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-bottom: 1px solid #302638;
+}
+
+.logo {
+    color: #E8BD72;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #E8BD72;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 55px 20px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.tag {
+    color: #E8BD72;
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    margin: 12px 0;
+}
+
+.heading p {
+    color: #BFB6AA;
+    line-height: 1.7;
+}
+
+.game-layout {
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    gap: 25px;
+    align-items: start;
+}
+
+.game-card,
+.info-card {
+    background: #1C1725;
+    border: 1px solid #352B40;
+    border-radius: 18px;
+    padding: 28px;
+}
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.score-box {
+    background: #100D18;
+    border-radius: 10px;
+    padding: 17px 5px;
+    text-align: center;
+}
+
+.score-box strong {
+    display: block;
+    color: #E8BD72;
+    font-size: 28px;
+}
+
+.score-box span {
+    display: block;
+    color: #BFB6AA;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.choice-heading {
+    text-align: center;
+    color: #E8BD72;
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.choices {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.choice {
+    width: 115px;
+    height: 125px;
+    background: #100D18;
+    border: 1px solid #51415D;
+    border-radius: 14px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: inherit;
+}
+
+.choice:hover {
+    border-color: #E8BD72;
+    background: #302638;
+    transform: translateY(-6px);
+}
+
+.choice .emoji {
+    display: block;
+    font-size: 42px;
+    margin-bottom: 8px;
+}
+
+.choice span:last-child {
+    color: #E8BD72;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.result-area {
+    background: #100D18;
+    border: 1px solid #403449;
+    border-radius: 12px;
+    margin-top: 30px;
+    padding: 23px;
+    text-align: center;
+}
+
+.result-area h2 {
+    color: #E8BD72;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.result-area p {
+    color: #BFB6AA;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.battle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 20px 0;
+}
+
+.battle-item {
+    text-align: center;
+}
+
+.battle-item strong {
+    display: block;
+    color: #E8BD72;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.battle-item span {
+    display: block;
+    font-size: 42px;
+}
+
+.vs {
+    color: #E8BD72;
+    font-weight: 800;
+    font-size: 20px;
+}
+
+.result-message {
+    font-size: 19px !important;
+    font-weight: 800;
+    color: #E8BD72 !important;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    margin-top: 23px;
+}
+
+.btn {
+    padding: 12px 25px;
+    border-radius: 8px;
+    border: none;
+    background: #E8BD72;
+    color: #100D18;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #F7D69B;
+    transform: translateY(-2px);
+}
+
+.info-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.info-card h3 {
+    color: #E8BD72;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.info-card p {
+    color: #BFB6AA;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.info-card ul {
+    padding-left: 20px;
+    color: #BFB6AA;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.info-card hr {
+    border: 0;
+    border-top: 1px solid #403449;
+    margin: 22px 0;
+}
+
+.best-score {
+    color: #E8BD72 !important;
+    font-size: 25px !important;
+    font-weight: 800;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 30px;
+    color: #E8BD72;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+footer {
+    background: #08070C;
+    border-top: 1px solid #302638;
+    text-align: center;
+    padding: 25px 15px;
+    color: #BFB6AA;
+    font-size: 13px;
+}
+
+@media(max-width: 800px) {
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+}
+
+@media(max-width: 500px) {
+    h1 {
+        font-size: 34px;
+    }
+
+    .game-card,
+    .info-card {
+        padding: 17px;
+    }
+
+    .choice {
+        width: 90px;
+        height: 110px;
+    }
+
+    .choice .emoji {
+        font-size: 34px;
+    }
+
+    nav {
+        gap: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="../index.html" class="logo">ARIFA GAME ZONE</a>
+
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../games.html" class="active">Games</a>
+        <a href="../categories.html">Categories</a>
+        <a href="../leaderboard.html">Leaderboard</a>
+        <a href="../contact.html">Contact</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <div class="heading">
+        <span class="tag">CLASSIC ARCADE GAME</span>
+        <h1>Rock Paper Scissors</h1>
+        <p>Choose your move and challenge the computer!</p>
+    </div>
+
+    <div class="game-layout">
+
+        <section class="game-card">
+
+            <div class="scoreboard">
+
+                <div class="score-box">
+                    <strong id="playerScore">0</strong>
+                    <span>YOUR SCORE</span>
+                </div>
+
+                <div class="score-box">
+                    <strong id="drawScore">0</strong>
+                    <span>DRAWS</span>
+                </div>
+
+                <div class="score-box">
+                    <strong id="computerScore">0</strong>
+                    <span>COMPUTER</span>
+                </div>
+
+            </div>
+
+            <h3 class="choice-heading">Choose Your Move</h3>
+
+            <div class="choices">
+
+                <button class="choice" data-choice="rock">
+                    <span class="emoji">🪨</span>
+                    <span>ROCK</span>
+                </button>
+
+                <button class="choice" data-choice="paper">
+                    <span class="emoji">📄</span>
+                    <span>PAPER</span>
+                </button>
+
+                <button class="choice" data-choice="scissors">
+                    <span class="emoji">✂️</span>
+                    <span>SCISSORS</span>
+                </button>
+
+            </div>
+
+            <div class="result-area">
+
+                <h2>Game Result</h2>
+
+                <div class="battle">
+
+                    <div class="battle-item">
+                        <strong>YOU</strong>
+                        <span id="playerChoice">❔</span>
+                    </div>
+
+                    <div class="vs">VS</div>
+
+                    <div class="battle-item">
+                        <strong>COMPUTER</strong>
+                        <span id="computerChoice">❔</span>
+                    </div>
+
+                </div>
+
+                <p class="result-message" id="resultMessage">
+                    Select Rock, Paper or Scissors to start!
+                </p>
+
+                <p id="roundMessage">
+                    Good luck!
+                </p>
+
+            </div>
+
+            <div class="controls">
+                <button class="btn" id="restartBtn">Restart Game</button>
+            </div>
+
+        </section>
+
+        <aside class="info-card">
+
+            <h2>How to Play</h2>
+
+            <p>
+                Rock Paper Scissors is a fun classic game.
+                Select one of the three choices and compete against
+                the computer.
+            </p>
+
+            <hr>
+
+            <h3>Game Rules</h3>
+
+            <ul>
+                <li>Rock beats Scissors.</li>
+                <li>Scissors beats Paper.</li>
+                <li>Paper beats Rock.</li>
+                <li>Same choices result in a draw.</li>
+                <li>Each round gives you a new challenge.</li>
+            </ul>
+
+            <hr>
+
+            <h3>Your Best Score</h3>
+
+            <p class="best-score" id="bestScore">0</p>
+
+            <p>Your highest score is automatically saved in your browser.</p>
+
+            <hr>
+
+            <h3>Scoring System</h3>
+
+            <ul>
+                <li>Win: 100 points</li>
+                <li>Draw: 30 points</li>
+                <li>Loss: 10 points</li>
+            </ul>
+
+        </aside>
+
+    </div>
+
+    <a href="../games.html" class="back-link">← Back to All Games</a>
+
+</main>
+
+<footer>
+    © 2026 ARIFA GAME ZONE. All Rights Reserved.
+    Designed & Developed by Arifa.
+</footer>
+
+<script>
+const choices = document.querySelectorAll(".choice");
+
+const playerChoiceText = document.getElementById("playerChoice");
+const computerChoiceText = document.getElementById("computerChoice");
+
+const resultMessage = document.getElementById("resultMessage");
+const roundMessage = document.getElementById("roundMessage");
+
+const playerScoreText = document.getElementById("playerScore");
+const computerScoreText = document.getElementById("computerScore");
+const drawScoreText = document.getElementById("drawScore");
+
+const bestScoreText = document.getElementById("bestScore");
+
+const icons = {
+    rock: "🪨",
+    paper: "📄",
+    scissors: "✂️"
+};
+
+let playerScore = 0;
+let computerScore = 0;
+let drawScore = 0;
+
+let totalPoints = 0;
+
+let bestScore = Number(
+    localStorage.getItem("arifaBestRPSScore") || 0
+);
+
+bestScoreText.textContent = bestScore;
+
+function updateScoreboard() {
+    playerScoreText.textContent = playerScore;
+    computerScoreText.textContent = computerScore;
+    drawScoreText.textContent = drawScore;
+}
+
+function getComputerChoice() {
+    const options = ["rock", "paper", "scissors"];
+
+    const randomIndex = Math.floor(
+        Math.random() * options.length
+    );
+
+    return options[randomIndex];
+}
+
+function playGame(playerChoice) {
+
+    const computerChoice = getComputerChoice();
+
+    playerChoiceText.textContent = icons[playerChoice];
+    computerChoiceText.textContent = icons[computerChoice];
+
+    let result = "";
+
+    if (playerChoice === computerChoice) {
+        result = "draw";
+    }
+
+    else if (
+        (playerChoice === "rock" && computerChoice === "scissors") ||
+        (playerChoice === "paper" && computerChoice === "rock") ||
+        (playerChoice === "scissors" && computerChoice === "paper")
+    ) {
+        result = "win";
+    }
+
+    else {
+        result = "lose";
+    }
+
+    if (result === "win") {
+        playerScore++;
+        totalPoints += 100;
+
+        resultMessage.textContent = "You Won This Round! 🎉";
+        roundMessage.textContent =
+            `${capitalize(playerChoice)} beats ${capitalize(computerChoice)}.`;
+
+    } else if (result === "lose") {
+        computerScore++;
+        totalPoints += 10;
+
+        resultMessage.textContent = "Computer Won This Round!";
+        roundMessage.textContent =
+            `${capitalize(computerChoice)} beats ${capitalize(playerChoice)}.`;
+
+    } else {
+        drawScore++;
+        totalPoints += 30;
+
+        resultMessage.textContent = "It's a Draw! 🤝";
+        roundMessage.textContent =
+            "Both selected the same move!";
+    }
+
+    updateScoreboard();
+    updateBestScore();
+    saveLeaderboard();
+}
+
+function capitalize(word) {
+    return word.charAt(0).toUpperCase() + word.slice(1);
+}
+
+function updateBestScore() {
+    if (totalPoints > bestScore) {
+        bestScore = totalPoints;
+
+        localStorage.setItem(
+            "arifaBestRPSScore",
+            bestScore
+        );
+
+        bestScoreText.textContent = bestScore;
+    }
+}
+
+function saveLeaderboard() {
+    try {
+        const profile = JSON.parse(
+            localStorage.getItem("arifaPlayerProfile") || "{}"
+        );
+
+        const playerName = profile.name || "Guest Player";
+
+        let gameScores = JSON.parse(
+            localStorage.getItem("arifaGameScores") || "[]"
+        );
+
+        gameScores.push({
+            player: playerName,
+            game: "Rock Paper Scissors",
+            score: totalPoints
+        });
+
+        localStorage.setItem(
+            "arifaGameScores",
+            JSON.stringify(gameScores)
+        );
+
+    } catch (error) {
+        console.log("Unable to save leaderboard score.", error);
+    }
+}
+
+function restartGame() {
+    playerScore = 0;
+    computerScore = 0;
+    drawScore = 0;
+    totalPoints = 0;
+
+    playerChoiceText.textContent = "❔";
+    computerChoiceText.textContent = "❔";
+
+    resultMessage.textContent =
+        "Select Rock, Paper or Scissors to start!";
+
+    roundMessage.textContent = "Good luck!";
+
+    updateScoreboard();
+}
+
+choices.forEach(button => {
+    button.addEventListener("click", () => {
+        const selectedChoice = button.dataset.choice;
+        playGame(selectedChoice);
+    });
+});
+
+document.getElementById("restartBtn")
+    .addEventListener("click", restartGame);
+
+updateScoreboard();
+</script>
+<script src="../js/storage.js"></script>
+<script src="../js/script.js"></script>
+</body>
+</html>

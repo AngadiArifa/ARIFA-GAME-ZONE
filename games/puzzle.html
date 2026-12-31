@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Number Puzzle | ARIFA GAME ZONE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #100D18;
+    color: #F7F1E8;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    background: #08070C;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-bottom: 1px solid #302638;
+}
+
+.logo {
+    color: #E8BD72;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #E8BD72;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 55px 20px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.tag {
+    color: #E8BD72;
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    margin: 12px 0;
+}
+
+.heading p {
+    color: #BFB6AA;
+    line-height: 1.7;
+}
+
+.game-layout {
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    gap: 25px;
+    align-items: start;
+}
+
+.game-card,
+.info-card {
+    background: #1C1725;
+    border: 1px solid #352B40;
+    border-radius: 18px;
+    padding: 28px;
+}
+
+label {
+    display: block;
+    color: #E8BD72;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+select {
+    width: 100%;
+    padding: 13px;
+    background: #100D18;
+    border: 1px solid #51415D;
+    border-radius: 9px;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 23px 0;
+}
+
+.stat-box {
+    background: #100D18;
+    border-radius: 10px;
+    padding: 14px 5px;
+    text-align: center;
+}
+
+.stat-box strong {
+    display: block;
+    color: #E8BD72;
+    font-size: 23px;
+}
+
+.stat-box span {
+    color: #BFB6AA;
+    font-size: 11px;
+}
+
+.status {
+    text-align: center;
+    color: #E8BD72;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    min-height: 24px;
+}
+
+.puzzle-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    max-width: 420px;
+    margin: auto;
+    background: #100D18;
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid #51415D;
+}
+
+.tile {
+    aspect-ratio: 1;
+    border: 1px solid #9B7944;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #E8BD72, #B78C48);
+    color: #100D18;
+    font-size: clamp(20px, 4vw, 32px);
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.tile:hover:not(:disabled) {
+    background: #F7D69B;
+    transform: scale(1.04);
+}
+
+.tile:disabled {
+    cursor: default;
+}
+
+.tile.empty {
+    background: #292232;
+    border: 1px dashed #51415D;
+    cursor: default;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.btn {
+    padding: 12px 22px;
+    border-radius: 8px;
+    border: none;
+    background: #E8BD72;
+    color: #100D18;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #F7D69B;
+    transform: translateY(-2px);
+}
+
+.btn.secondary {
+    background: transparent;
+    border: 1px solid #E8BD72;
+    color: #E8BD72;
+}
+
+.info-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.info-card h3 {
+    color: #E8BD72;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.info-card p {
+    color: #BFB6AA;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.info-card ul {
+    padding-left: 20px;
+    color: #BFB6AA;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.info-card hr {
+    border: 0;
+    border-top: 1px solid #403449;
+    margin: 22px 0;
+}
+
+.best-score {
+    color: #E8BD72 !important;
+    font-size: 25px !important;
+    font-weight: 800;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 30px;
+    color: #E8BD72;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+footer {
+    background: #08070C;
+    border-top: 1px solid #302638;
+    text-align: center;
+    padding: 25px 15px;
+    color: #BFB6AA;
+    font-size: 13px;
+}
+
+@media(max-width: 800px) {
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+}
+
+@media(max-width: 500px) {
+    h1 {
+        font-size: 34px;
+    }
+
+    .game-card,
+    .info-card {
+        padding: 17px;
+    }
+
+    .puzzle-board {
+        gap: 6px;
+        padding: 7px;
+    }
+
+    nav {
+        gap: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="../index.html" class="logo">ARIFA GAME ZONE</a>
+
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../games.html" class="active">Games</a>
+        <a href="../categories.html">Categories</a>
+        <a href="../leaderboard.html">Leaderboard</a>
+        <a href="../contact.html">Contact</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <div class="heading">
+        <span class="tag">BRAIN CHALLENGE</span>
+        <h1>Number Puzzle</h1>
+        <p>Arrange the numbers in the correct order and challenge your brain!</p>
+    </div>
+
+    <div class="game-layout">
+
+        <section class="game-card">
+
+            <label for="difficulty">Choose Difficulty</label>
+
+            <select id="difficulty">
+                <option value="easy">Easy - 3 × 3</option>
+                <option value="medium">Medium - 4 × 4</option>
+                <option value="hard">Hard - 5 × 5</option>
+            </select>
+
+            <div class="stats">
+                <div class="stat-box">
+                    <strong id="moves">0</strong>
+                    <span>MOVES</span>
+                </div>
+
+                <div class="stat-box">
+                    <strong id="timer">00:00</strong>
+                    <span>TIME</span>
+                </div>
+
+                <div class="stat-box">
+                    <strong id="sizeDisplay">4×4</strong>
+                    <span>BOARD</span>
+                </div>
+            </div>
+
+            <div class="status" id="status">
+                Arrange the numbers from smallest to largest.
+            </div>
+
+            <div class="puzzle-board" id="puzzleBoard"></div>
+
+            <div class="controls">
+                <button class="btn" id="restartBtn">Restart</button>
+                <button class="btn secondary" id="pauseBtn">Pause</button>
+                <button class="btn secondary" id="newGameBtn">New Game</button>
+            </div>
+
+        </section>
+
+        <aside class="info-card">
+
+            <h2>How to Play</h2>
+
+            <p>
+                Move the numbered tiles into the empty space.
+                Arrange all numbers in ascending order to complete the puzzle.
+            </p>
+
+            <hr>
+
+            <h3>Game Rules</h3>
+
+            <ul>
+                <li>Click a tile next to the empty space.</li>
+                <li>Only neighbouring tiles can move.</li>
+                <li>Arrange numbers from smallest to largest.</li>
+                <li>Complete the puzzle to win.</li>
+                <li>Try to finish using fewer moves.</li>
+            </ul>
+
+            <hr>
+
+            <h3>Best Score</h3>
+            <p class="best-score" id="bestScore">0</p>
+
+            <p>Your highest puzzle score is saved automatically.</p>
+
+            <hr>
+
+            <h3>Difficulty Levels</h3>
+            <ul>
+                <li>Easy: 3 × 3 board</li>
+                <li>Medium: 4 × 4 board</li>
+                <li>Hard: 5 × 5 board</li>
+            </ul>
+
+        </aside>
+
+    </div>
+
+    <a href="../games.html" class="back-link">← Back to All Games</a>
+
+</main>
+
+<footer>
+    © 2026 ARIFA GAME ZONE. All Rights Reserved.
+    Designed & Developed by Arifa.
+</footer>
+
+<script>
+const puzzleBoard = document.getElementById("puzzleBoard");
+const difficulty = document.getElementById("difficulty");
+
+const movesText = document.getElementById("moves");
+const timerText = document.getElementById("timer");
+const sizeDisplay = document.getElementById("sizeDisplay");
+const statusText = document.getElementById("status");
+const bestScoreText = document.getElementById("bestScore");
+const pauseBtn = document.getElementById("pauseBtn");
+
+let size = 4;
+let tiles = [];
+let moves = 0;
+let seconds = 0;
+let timerInterval = null;
+let gameStarted = false;
+let gameWon = false;
+let paused = false;
+
+let bestScore = Number(
+    localStorage.getItem("arifaBestPuzzleScore") || 0
+);
+
+bestScoreText.textContent = bestScore;
+
+function getSize() {
+    const levels = {
+        easy: 3,
+        medium: 4,
+        hard: 5
+    };
+
+    return levels[difficulty.value];
+}
+
+function createSolvedBoard() {
+    const total = size * size;
+
+    tiles = [];
+
+    for (let i = 1; i < total; i++) {
+        tiles.push(i);
+    }
+
+    tiles.push(0);
+}
+
+function shuffleBoard() {
+    // Start from a solved board and make random legal moves.
+    // This guarantees that the generated puzzle is solvable.
+
+    createSolvedBoard();
+
+    let previousEmpty = -1;
+    const shuffleMoves = size * size * 30;
+
+    for (let i = 0; i < shuffleMoves; i++) {
+        const empty = tiles.indexOf(0);
+        const neighbours = getNeighbours(empty);
+
+        let available = neighbours.filter(
+            index => index !== previousEmpty
+        );
+
+        if (available.length === 0) {
+            available = neighbours;
+        }
+
+        const randomIndex = available[
+            Math.floor(Math.random() * available.length)
+        ];
+
+        previousEmpty = empty;
+
+        [tiles[empty], tiles[randomIndex]] =
+            [tiles[randomIndex], tiles[empty]];
+    }
+
+    // Ensure the puzzle is not already solved.
+    if (isSolved()) {
+        const empty = tiles.indexOf(0);
+        const neighbour = getNeighbours(empty)[0];
+
+        [tiles[empty], tiles[neighbour]] =
+            [tiles[neighbour], tiles[empty]];
+    }
+}
+
+function getNeighbours(index) {
+    const row = Math.floor(index / size);
+    const col = index % size;
+
+    const neighbours = [];
+
+    if (row > 0) neighbours.push(index - size);
+    if (row < size - 1) neighbours.push(index + size);
+    if (col > 0) neighbours.push(index - 1);
+    if (col < size - 1) neighbours.push(index + 1);
+
+    return neighbours;
+}
+
+function renderBoard() {
+    puzzleBoard.innerHTML = "";
+
+    puzzleBoard.style.gridTemplateColumns =
+        `repeat(${size}, 1fr)`;
+
+    tiles.forEach((number, index) => {
+        const button = document.createElement("button");
+
+        button.className = "tile";
+
+        if (number === 0) {
+            button.classList.add("empty");
+            button.textContent = "";
+            button.disabled = true;
+            button.setAttribute("aria-label", "Empty space");
+        } else {
+            button.textContent = number;
+            button.setAttribute("aria-label", `Tile ${number}`);
+            button.addEventListener("click", () => moveTile(index));
+            button.disabled = paused || gameWon;
+        }
+
+        puzzleBoard.appendChild(button);
+    });
+}
+
+function moveTile(index) {
+    if (paused || gameWon) return;
+
+    const empty = tiles.indexOf(0);
+    const neighbours = getNeighbours(empty);
+
+    if (!neighbours.includes(index)) return;
+
+    [tiles[index], tiles[empty]] =
+        [tiles[empty], tiles[index]];
+
+    moves++;
+
+    movesText.textContent = moves;
+
+    if (!gameStarted) {
+        startTimer();
+        gameStarted = true;
+    }
+
+    renderBoard();
+
+    if (isSolved()) {
+        finishGame();
+    }
+}
+
+function isSolved() {
+    for (let i = 0; i < tiles.length - 1; i++) {
+        if (tiles[i] !== i + 1) {
+            return false;
+        }
+    }
+
+    return tiles[tiles.length - 1] === 0;
+}
+
+function startTimer() {
+    if (timerInterval) return;
+
+    timerInterval = setInterval(() => {
+        if (!paused && !gameWon) {
+            seconds++;
+            updateTimer();
+        }
+    }, 1000);
+}
+
+function updateTimer() {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+
+    timerText.textContent =
+        String(minutes).padStart(2, "0") +
+        ":" +
+        String(remainingSeconds).padStart(2, "0");
+}
+
+function stopTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+}
+
+function finishGame() {
+    gameWon = true;
+    stopTimer();
+
+    const score = calculateScore();
+
+    statusText.textContent =
+        `Congratulations! Puzzle Completed! 🎉`;
+
+    if (score > bestScore) {
+        bestScore = score;
+
+        localStorage.setItem(
+            "arifaBestPuzzleScore",
+            bestScore
+        );
+
+        bestScoreText.textContent = bestScore;
+    }
+
+    saveLeaderboard(score);
+
+    renderBoard();
+
+    pauseBtn.disabled = true;
+}
+
+function calculateScore() {
+    const levelBonus = size * 100;
+
+    const score = Math.max(
+        10,
+        levelBonus * 2 - moves * 2 - seconds
+    );
+
+    return score;
+}
+
+function saveLeaderboard(score) {
+    try {
+        const profile = JSON.parse(
+            localStorage.getItem("arifaPlayerProfile") || "{}"
+        );
+
+        const playerName = profile.name || "Guest Player";
+
+        const gameScores = JSON.parse(
+            localStorage.getItem("arifaGameScores") || "[]"
+        );
+
+        gameScores.push({
+            player: playerName,
+            game: "Number Puzzle",
+            score: score
+        });
+
+        localStorage.setItem(
+            "arifaGameScores",
+            JSON.stringify(gameScores)
+        );
+
+    } catch (error) {
+        console.log("Unable to save score.", error);
+    }
+}
+
+function startNewGame() {
+    stopTimer();
+
+    size = getSize();
+
+    moves = 0;
+    seconds = 0;
+
+    gameStarted = false;
+    gameWon = false;
+    paused = false;
+
+    movesText.textContent = "0";
+    timerText.textContent = "00:00";
+    sizeDisplay.textContent = `${size}×${size}`;
+
+    statusText.textContent =
+        "Arrange the numbers from smallest to largest.";
+
+    pauseBtn.textContent = "Pause";
+    pauseBtn.disabled = false;
+
+    shuffleBoard();
+    renderBoard();
+}
+
+function restartGame() {
+    startNewGame();
+}
+
+function togglePause() {
+    if (gameWon) return;
+
+    paused = !paused;
+
+    if (paused) {
+        statusText.textContent = "Game Paused";
+        pauseBtn.textContent = "Resume";
+    } else {
+        statusText.textContent = "Game Resumed";
+        pauseBtn.textContent = "Pause";
+    }
+
+    renderBoard();
+}
+
+difficulty.addEventListener("change", startNewGame);
+
+document.getElementById("restartBtn")
+    .addEventListener("click", restartGame);
+
+document.getElementById("newGameBtn")
+    .addEventListener("click", startNewGame);
+
+pauseBtn.addEventListener("click", togglePause);
+
+startNewGame();
+</script>
+<script src="../js/storage.js"></script>
+<script src="../js/script.js"></script>
+</body>
+</html>

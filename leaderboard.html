@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Leaderboard | ARIFA GAME ZONE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #100D18;
+    color: #F7F1E8;
+}
+
+/* NAVBAR */
+
+header {
+    background: #08070C;
+    padding: 20px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(232,189,114,0.2);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    color: #E8BD72;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #F7F1E8;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #E8BD72;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 340px;
+    padding: 70px 8%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background:
+        linear-gradient(rgba(16,13,24,0.72), rgba(16,13,24,0.95)),
+        url('https://images.unsplash.com/photo-1700085664050-43cea0e1c3fd?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-tag {
+    color: #E8BD72;
+    border: 1px solid rgba(232,189,114,0.5);
+    padding: 9px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    display: inline-block;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #E8BD72;
+}
+
+.hero p {
+    color: #D0C8BD;
+    line-height: 1.8;
+}
+
+/* SECTION */
+
+.section {
+    padding: 70px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading small {
+    color: #E8BD72;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: #BFB6AA;
+    line-height: 1.7;
+}
+
+/* TOP PLAYERS */
+
+.top-players {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 55px;
+}
+
+.player-card {
+    background: #1C1725;
+    border: 1px solid rgba(232,189,114,0.25);
+    border-radius: 14px;
+    padding: 30px 20px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.player-card:hover {
+    transform: translateY(-6px);
+    border-color: #E8BD72;
+}
+
+.player-rank {
+    color: #E8BD72;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.player-icon {
+    width: 75px;
+    height: 75px;
+    margin: auto;
+    border-radius: 50%;
+    background: #30283B;
+    border: 2px solid #E8BD72;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+}
+
+.player-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    margin: 16px 0 8px;
+}
+
+.player-card p {
+    color: #BFB6AA;
+    font-size: 13px;
+}
+
+.player-score {
+    color: #E8BD72;
+    font-size: 22px;
+    font-weight: 800;
+    margin-top: 17px;
+}
+
+/* LEADERBOARD TABLE */
+
+.table-container {
+    background: #1C1725;
+    border: 1px solid rgba(232,189,114,0.2);
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+thead {
+    background: #282132;
+}
+
+th {
+    color: #E8BD72;
+    text-align: left;
+    padding: 20px;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+td {
+    padding: 19px 20px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    color: #E5DED5;
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background: rgba(232,189,114,0.06);
+}
+
+.rank {
+    color: #E8BD72;
+    font-weight: 800;
+}
+
+.score {
+    color: #E8BD72;
+    font-weight: 800;
+}
+
+/* EMPTY MESSAGE */
+
+.empty-message {
+    text-align: center;
+    padding: 35px 20px;
+    color: #BFB6AA;
+    line-height: 1.8;
+}
+
+/* BUTTON */
+
+.gold-btn {
+    display: inline-block;
+    background: #E8BD72;
+    color: #100D18;
+    padding: 13px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 800;
+    transition: 0.3s;
+    margin-top: 25px;
+}
+
+.gold-btn:hover {
+    background: #F7F1E8;
+    transform: translateY(-3px);
+}
+
+.center {
+    text-align: center;
+}
+
+/* FOOTER */
+
+footer {
+    background: #08070C;
+    padding: 30px 8%;
+    text-align: center;
+    border-top: 1px solid rgba(232,189,114,0.2);
+}
+
+footer p {
+    color: #BFB6AA;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+footer span {
+    color: #E8BD72;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .top-players {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .nav-links {
+        gap: 12px 17px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .section {
+        padding: 50px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    .top-players {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">ARIFA GAME ZONE</a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="games.html">Games</a>
+            <a href="categories.html">Categories</a>
+            <a href="leaderboard.html" class="active">Leaderboard</a>
+            <a href="favourites.html">Favourites</a>
+            <a href="profile.html">Profile</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+    </nav>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">PLAY • SCORE • ACHIEVE</span>
+
+        <h1>Game <span>Leaderboard</span></h1>
+
+        <p>
+            Discover the highest scores, track your gaming
+            achievements and see how your performance improves.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- TOP PLAYERS -->
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <small>TOP PERFORMERS</small>
+
+        <h2>Champions of the Zone</h2>
+
+        <p>Meet the players with the highest recorded scores.</p>
+
+    </div>
+
+
+    <div class="top-players" id="topPlayers">
+
+        <!-- Updated through JavaScript -->
+
+    </div>
+
+
+    <!-- LEADERBOARD TABLE -->
+
+    <div class="section-heading">
+
+        <small>PLAYER RANKINGS</small>
+
+        <h2>Overall Rankings</h2>
+
+        <p>Your highest saved scores will appear here.</p>
+
+    </div>
+
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>RANK</th>
+                    <th>PLAYER</th>
+                    <th>GAME</th>
+                    <th>HIGH SCORE</th>
+                </tr>
+            </thead>
+
+            <tbody id="leaderboardBody">
+
+                <!-- JavaScript inserts scores here -->
+
+            </tbody>
+
+        </table>
+
+        <div class="empty-message" id="emptyMessage" style="display:none;">
+            No game scores recorded yet.<br>
+            Start playing games to build your leaderboard!
+        </div>
+
+    </div>
+
+
+    <div class="center">
+
+        <a href="games.html" class="gold-btn">
+            Play Games →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 <span>ARIFA GAME ZONE.</span> All Rights Reserved.
+        <br>
+        Designed & Developed by <span>Arifa.</span>
+    </p>
+
+</footer>
+
+
+<script>
+
+/*
+Expected Local Storage format:
+
+[
+    {
+        player: "Arifa",
+        game: "Snake",
+        score: 250
+    }
+]
+
+Game pages will save scores in this format.
+*/
+
+const leaderboardBody =
+    document.getElementById("leaderboardBody");
+
+const topPlayers =
+    document.getElementById("topPlayers");
+
+const emptyMessage =
+    document.getElementById("emptyMessage");
+
+
+function loadLeaderboard() {
+
+    let scores = [];
+
+    try {
+        scores = JSON.parse(
+            localStorage.getItem("arifaGameScores")
+        ) || [];
+    } catch (error) {
+        scores = [];
+    }
+
+    // Only valid scores
+    scores = scores.filter(item =>
+        item &&
+        typeof item.player === "string" &&
+        typeof item.game === "string" &&
+        Number.isFinite(Number(item.score))
+    );
+
+    // Sort highest score first
+    scores.sort((a, b) =>
+        Number(b.score) - Number(a.score)
+    );
+
+    leaderboardBody.innerHTML = "";
+    topPlayers.innerHTML = "";
+
+    if (scores.length === 0) {
+
+        emptyMessage.style.display = "block";
+
+        topPlayers.innerHTML = `
+            <div class="player-card">
+                <div class="player-icon">🎮</div>
+                <h3>No Players Yet</h3>
+                <p>Be the first to record a score!</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    emptyMessage.style.display = "none";
+
+    // Top 3 players
+    const topThree = scores.slice(0, 3);
+
+    topThree.forEach((player, index) => {
+
+        const medals = ["🥇", "🥈", "🥉"];
+
+        const card = document.createElement("div");
+        card.className = "player-card";
+
+        card.innerHTML = `
+            <div class="player-rank">
+                ${medals[index]} RANK ${index + 1}
+            </div>
+
+            <div class="player-icon">👤</div>
+
+            <h3></h3>
+
+            <p></p>
+
+            <div class="player-score"></div>
+        `;
+
+        card.querySelector("h3").textContent = player.player;
+        card.querySelector("p").textContent = player.game;
+        card.querySelector(".player-score").textContent =
+            Number(player.score).toLocaleString() + " Points";
+
+        topPlayers.appendChild(card);
+
+    });
+
+
+    // Full ranking table
+    scores.forEach((player, index) => {
+
+        const row = document.createElement("tr");
+
+        const values = [
+            "#" + (index + 1),
+            player.player,
+            player.game,
+            Number(player.score).toLocaleString()
+        ];
+
+        values.forEach((value, columnIndex) => {
+
+            const cell = document.createElement("td");
+
+            cell.textContent = value;
+
+            if (columnIndex === 0) {
+                cell.className = "rank";
+            }
+
+            if (columnIndex === 3) {
+                cell.className = "score";
+            }
+
+            row.appendChild(cell);
+
+        });
+
+        leaderboardBody.appendChild(row);
+
+    });
+
+}
+
+loadLeaderboard();
+
+</script>
+<script src="js/storage.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

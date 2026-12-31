@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Game Categories | ARIFA GAME ZONE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #100D18;
+    color: #F7F1E8;
+}
+
+/* NAVBAR */
+
+header {
+    background: #08070C;
+    padding: 20px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(232,189,114,0.2);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    color: #E8BD72;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #F7F1E8;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #E8BD72;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 370px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 70px 8%;
+    background:
+        linear-gradient(rgba(16,13,24,0.75), rgba(16,13,24,0.95)),
+        url('https://media.istockphoto.com/id/2184345889/photo/a-row-of-arcade-game-controllers-with-neon-lights.jpg?s=1024x1024&w=is&k=20&c=47PMC83zckK-GysODHCwgJZaL0wMDieUxPCtwF8ftHE=');
+    background-position: center;
+    background-size: cover;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-tag {
+    display: inline-block;
+    color: #E8BD72;
+    border: 1px solid rgba(232,189,114,0.5);
+    padding: 9px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 55px;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #E8BD72;
+}
+
+.hero p {
+    color: #D0C8BD;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* COMMON SECTION */
+
+.section {
+    padding: 75px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading small {
+    color: #E8BD72;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: #BFB6AA;
+    line-height: 1.7;
+}
+
+/* CATEGORY GRID */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.category-card {
+    position: relative;
+    min-height: 290px;
+    overflow: hidden;
+    border-radius: 15px;
+    border: 1px solid rgba(232,189,114,0.2);
+    text-decoration: none;
+    background: #1C1725;
+    transition: 0.35s;
+}
+
+.category-card img {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    display: block;
+    transition: 0.5s;
+}
+
+.category-card:hover img {
+    transform: scale(1.08);
+}
+
+.category-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(8,7,12,0.98),
+        rgba(8,7,12,0.15)
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 25px;
+}
+
+.category-overlay h3 {
+    color: #E8BD72;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.category-overlay p {
+    color: #E4DDD3;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.category-overlay span {
+    display: inline-block;
+    width: fit-content;
+    margin-top: 15px;
+    background: #E8BD72;
+    color: #100D18;
+    padding: 9px 17px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: 0.3s;
+}
+
+.category-card:hover .category-overlay span {
+    background: #F7F1E8;
+}
+
+/* FEATURE SECTION */
+
+.feature-section {
+    background: #1C1725;
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.feature-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.feature-section h2 span {
+    color: #E8BD72;
+}
+
+.feature-section p {
+    color: #C8C0B8;
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+.gold-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 28px;
+    background: #E8BD72;
+    color: #100D18;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 800;
+    transition: 0.3s;
+}
+
+.gold-btn:hover {
+    background: #F7F1E8;
+    transform: translateY(-3px);
+}
+
+/* FOOTER */
+
+footer {
+    background: #08070C;
+    padding: 30px 8%;
+    text-align: center;
+    border-top: 1px solid rgba(232,189,114,0.2);
+}
+
+footer p {
+    color: #BFB6AA;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+footer span {
+    color: #E8BD72;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .nav-links {
+        gap: 12px 17px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .section {
+        padding: 55px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-card,
+    .category-card img {
+        min-height: 260px;
+        height: 260px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">ARIFA GAME ZONE</a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="games.html">Games</a>
+            <a href="categories.html" class="active">Categories</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="favourites.html">Favourites</a>
+            <a href="profile.html">Profile</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+    </nav>
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">EXPLORE YOUR PLAYING STYLE</span>
+
+        <h1>Game <span>Categories</span></h1>
+
+        <p>
+            Discover different gaming experiences in one place.
+            Explore arcade challenges, racing adventures,
+            sports games, puzzles and classic favourites.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- CATEGORIES SECTION -->
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <small>Choose Your Category</small>
+
+        <h2>Explore Gaming Worlds</h2>
+
+        <p>
+            Select your favourite category and discover games
+            that match your interests.
+        </p>
+
+    </div>
+
+
+    <div class="category-grid">
+
+
+        <!-- ARCADE -->
+
+        <a href="games.html#arcade" class="category-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=85"
+            alt="Arcade Games">
+
+            <div class="category-overlay">
+
+                <h3>Arcade Games</h3>
+
+                <p>
+                    Enjoy exciting challenges and entertaining
+                    games that test your timing and skills.
+                </p>
+
+                <span>Explore Games →</span>
+
+            </div>
+
+        </a>
+
+
+        <!-- RACING -->
+
+        <a href="games.html#racing" class="category-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=900&q=85"
+            alt="Racing Games">
+
+            <div class="category-overlay">
+
+                <h3>Racing Games</h3>
+
+                <p>
+                    Experience speed, competition and exciting
+                    driving challenges.
+                </p>
+
+                <span>Explore Games →</span>
+
+            </div>
+
+        </a>
+
+
+        <!-- SPORTS -->
+
+        <a href="games.html#sports" class="category-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=85"
+            alt="Sports Games">
+
+            <div class="category-overlay">
+
+                <h3>Sports Games</h3>
+
+                <p>
+                    Enjoy skill-based sports games and challenge
+                    yourself with every round.
+                </p>
+
+                <span>Explore Games →</span>
+
+            </div>
+
+        </a>
+
+
+        <!-- BRAIN -->
+
+        <a href="games.html#brain" class="category-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?auto=format&fit=crop&w=900&q=85"
+            alt="Brain Games">
+
+            <div class="category-overlay">
+
+                <h3>Brain Games</h3>
+
+                <p>
+                    Test your memory, concentration and
+                    problem-solving abilities.
+                </p>
+
+                <span>Explore Games →</span>
+
+            </div>
+
+        </a>
+
+
+        <!-- PUZZLE -->
+
+        <a href="games.html#puzzle" class="category-card">
+
+            <img
+            src="https://dotgears.com/img/fbf/ss_fbf_00.png"
+            alt="Puzzle Games">
+
+            <div class="category-overlay">
+
+                <h3>Puzzle Games</h3>
+
+                <p>
+                    Solve interesting puzzles and enjoy
+                    thoughtful gaming challenges.
+                </p>
+
+                <span>Explore Games →</span>
+
+            </div>
+
+        </a>
+
+
+        <!-- CLASSIC -->
+
+        <a href="games.html#classic" class="category-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1606167668584-78701c57f13d?auto=format&fit=crop&w=900&q=85"
+            alt="Classic Games">
+
+            <div class="category-overlay">
+
+                <h3>Classic Games</h3>
+
+                <p>
+                    Rediscover simple and timeless games
+                    with enjoyable gameplay.
+                </p>
+
+                <span>Explore Games →</span>
+
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURE SECTION -->
+
+<section class="feature-section">
+
+    <h2>Ready to <span>Start Playing?</span></h2>
+
+    <p>
+        Your next favourite game is waiting.
+        Visit our complete games library and choose
+        a challenge you would like to play.
+    </p>
+
+    <a href="games.html" class="gold-btn">
+        Explore All Games →
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 <span>ARIFA GAME ZONE.</span> All Rights Reserved.
+        <br>
+        Designed & Developed by <span>Arifa.</span>
+    </p>
+
+</footer>
+
+<script src="js/storage.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

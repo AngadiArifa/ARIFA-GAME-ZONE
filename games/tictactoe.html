@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tic Tac Toe | ARIFA GAME ZONE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #100D18;
+    color: #F7F1E8;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    background: #08070C;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-bottom: 1px solid #302638;
+}
+
+.logo {
+    color: #E8BD72;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #E8BD72;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 55px 20px;
+}
+
+.game-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.tag {
+    color: #E8BD72;
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    margin: 12px 0;
+}
+
+.game-heading p {
+    color: #BFB6AA;
+    line-height: 1.7;
+}
+
+.game-layout {
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    gap: 25px;
+    align-items: start;
+}
+
+.game-card,
+.info-card {
+    background: #1C1725;
+    border: 1px solid #352B40;
+    border-radius: 18px;
+    padding: 28px;
+}
+
+.mode-label {
+    display: block;
+    color: #E8BD72;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+select {
+    width: 100%;
+    padding: 13px;
+    background: #100D18;
+    border: 1px solid #51415D;
+    border-radius: 9px;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.status {
+    text-align: center;
+    color: #E8BD72;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 25px 0;
+    min-height: 25px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 390px;
+    margin: auto;
+}
+
+.cell {
+    aspect-ratio: 1;
+    background: #100D18;
+    border: 1px solid #51415D;
+    border-radius: 12px;
+    color: #E8BD72;
+    font-size: clamp(35px, 7vw, 65px);
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cell:hover:not(:disabled) {
+    background: #302638;
+    border-color: #E8BD72;
+    transform: translateY(-2px);
+}
+
+.cell:disabled {
+    cursor: not-allowed;
+}
+
+.cell.win {
+    background: #44351F;
+    border-color: #E8BD72;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.btn {
+    padding: 12px 23px;
+    border-radius: 8px;
+    border: none;
+    background: #E8BD72;
+    color: #100D18;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #F7D69B;
+    transform: translateY(-2px);
+}
+
+.btn.secondary {
+    background: transparent;
+    border: 1px solid #E8BD72;
+    color: #E8BD72;
+}
+
+.score-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.score-box {
+    background: #100D18;
+    padding: 15px 5px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.score-box strong {
+    display: block;
+    font-size: 25px;
+    color: #E8BD72;
+}
+
+.score-box span {
+    display: block;
+    color: #BFB6AA;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.info-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.info-card p {
+    color: #BFB6AA;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.info-card hr {
+    border: 0;
+    border-top: 1px solid #403449;
+    margin: 22px 0;
+}
+
+.info-card h3 {
+    color: #E8BD72;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.info-card ul {
+    padding-left: 20px;
+    color: #BFB6AA;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.best-score {
+    color: #E8BD72 !important;
+    font-size: 25px !important;
+    font-weight: 800;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 30px;
+    color: #E8BD72;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+footer {
+    background: #08070C;
+    border-top: 1px solid #302638;
+    text-align: center;
+    padding: 25px 15px;
+    color: #BFB6AA;
+    font-size: 13px;
+}
+
+@media(max-width: 800px) {
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+}
+
+@media(max-width: 500px) {
+    h1 {
+        font-size: 34px;
+    }
+
+    .game-card,
+    .info-card {
+        padding: 18px;
+    }
+
+    nav {
+        gap: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="../index.html" class="logo">ARIFA GAME ZONE</a>
+
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../games.html" class="active">Games</a>
+        <a href="../categories.html">Categories</a>
+        <a href="../leaderboard.html">Leaderboard</a>
+        <a href="../contact.html">Contact</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <div class="game-heading">
+        <span class="tag">CLASSIC PUZZLE GAME</span>
+        <h1>Tic Tac Toe</h1>
+        <p>Challenge your mind and enjoy the classic Tic Tac Toe game!</p>
+    </div>
+
+    <div class="game-layout">
+
+        <section class="game-card">
+
+            <label class="mode-label" for="gameMode">Choose Game Mode</label>
+
+            <select id="gameMode">
+                <option value="computer">Player vs Computer</option>
+                <option value="two">Two Players</option>
+            </select>
+
+            <div class="status" id="status">
+                Player X's Turn
+            </div>
+
+            <div class="board" id="board">
+                <button class="cell" data-index="0" aria-label="Cell 1"></button>
+                <button class="cell" data-index="1" aria-label="Cell 2"></button>
+                <button class="cell" data-index="2" aria-label="Cell 3"></button>
+                <button class="cell" data-index="3" aria-label="Cell 4"></button>
+                <button class="cell" data-index="4" aria-label="Cell 5"></button>
+                <button class="cell" data-index="5" aria-label="Cell 6"></button>
+                <button class="cell" data-index="6" aria-label="Cell 7"></button>
+                <button class="cell" data-index="7" aria-label="Cell 8"></button>
+                <button class="cell" data-index="8" aria-label="Cell 9"></button>
+            </div>
+
+            <div class="controls">
+                <button class="btn" id="restartBtn">Restart Game</button>
+                <button class="btn secondary" id="newGameBtn">New Game</button>
+            </div>
+
+            <div class="score-grid">
+                <div class="score-box">
+                    <strong id="xScore">0</strong>
+                    <span>PLAYER X</span>
+                </div>
+
+                <div class="score-box">
+                    <strong id="oScore">0</strong>
+                    <span id="oLabel">COMPUTER O</span>
+                </div>
+
+                <div class="score-box">
+                    <strong id="drawScore">0</strong>
+                    <span>DRAWS</span>
+                </div>
+            </div>
+
+        </section>
+
+        <aside class="info-card">
+
+            <h2>How to Play</h2>
+
+            <p>
+                Tic Tac Toe is a classic strategy game. Place your symbol
+                on the board and try to make a line of three symbols.
+            </p>
+
+            <hr>
+
+            <h3>Game Rules</h3>
+
+            <ul>
+                <li>Player X plays first.</li>
+                <li>Player O plays second.</li>
+                <li>Make a horizontal line to win.</li>
+                <li>Make a vertical line to win.</li>
+                <li>Make a diagonal line to win.</li>
+                <li>If all cells are filled, it is a draw.</li>
+            </ul>
+
+            <hr>
+
+            <h3>Your Best Score</h3>
+            <p class="best-score" id="bestScore">0</p>
+
+            <p>
+                Your best score is saved automatically in your browser.
+            </p>
+
+        </aside>
+
+    </div>
+
+    <a href="../games.html" class="back-link">← Back to All Games</a>
+
+</main>
+
+<footer>
+    © 2026 ARIFA GAME ZONE. All Rights Reserved.
+    Designed & Developed by Arifa.
+</footer>
+
+<script>
+const board = document.querySelectorAll(".cell");
+const statusText = document.getElementById("status");
+const gameMode = document.getElementById("gameMode");
+
+const xScoreText = document.getElementById("xScore");
+const oScoreText = document.getElementById("oScore");
+const drawScoreText = document.getElementById("drawScore");
+const oLabel = document.getElementById("oLabel");
+const bestScoreText = document.getElementById("bestScore");
+
+let cells = Array(9).fill("");
+let currentPlayer = "X";
+let gameActive = true;
+let scores = { X: 0, O: 0, draw: 0 };
+let bestScore = Number(
+    localStorage.getItem("arifaBestTicTacToeScore") || 0
+);
+
+const winningCombinations = [
+    [0, 1, 2],
+    [3, 4, 5],
+    [6, 7, 8],
+    [0, 3, 6],
+    [1, 4, 7],
+    [2, 5, 8],
+    [0, 4, 8],
+    [2, 4, 6]
+];
+
+bestScoreText.textContent = bestScore;
+
+function updateScoreboard() {
+    xScoreText.textContent = scores.X;
+    oScoreText.textContent = scores.O;
+    drawScoreText.textContent = scores.draw;
+
+    oLabel.textContent =
+        gameMode.value === "computer" ? "COMPUTER O" : "PLAYER O";
+}
+
+function getWinner() {
+    for (const combination of winningCombinations) {
+        const [a, b, c] = combination;
+
+        if (
+            cells[a] &&
+            cells[a] === cells[b] &&
+            cells[a] === cells[c]
+        ) {
+            return combination;
+        }
+    }
+
+    return null;
+}
+
+function makeMove(index) {
+    if (!gameActive || cells[index] !== "") return;
+
+    cells[index] = currentPlayer;
+    board[index].textContent = currentPlayer;
+    board[index].disabled = true;
+
+    board[index].style.color =
+        currentPlayer === "X" ? "#E8BD72" : "#F7F1E8";
+
+    const winningLine = getWinner();
+
+    if (winningLine) {
+        finishGame(currentPlayer, winningLine);
+        return;
+    }
+
+    if (cells.every(cell => cell !== "")) {
+        finishGame("draw");
+        return;
+    }
+
+    currentPlayer = currentPlayer === "X" ? "O" : "X";
+
+    updateStatus();
+
+    if (
+        gameMode.value === "computer" &&
+        currentPlayer === "O" &&
+        gameActive
+    ) {
+        board.forEach(cell => cell.disabled = true);
+        statusText.textContent = "Computer is thinking...";
+
+        setTimeout(computerMove, 450);
+    }
+}
+
+function updateStatus() {
+    if (!gameActive) return;
+
+    if (gameMode.value === "computer") {
+        statusText.textContent =
+            currentPlayer === "X"
+                ? "Your Turn (X)"
+                : "Computer's Turn (O)";
+    } else {
+        statusText.textContent = `Player ${currentPlayer}'s Turn`;
+    }
+}
+
+function computerMove() {
+    if (!gameActive) return;
+
+    // Try to win if possible.
+    let move = findBestMove("O");
+
+    // Otherwise block the player's winning move.
+    if (move === -1) {
+        move = findBestMove("X");
+    }
+
+    // Prefer the center.
+    if (move === -1 && cells[4] === "") {
+        move = 4;
+    }
+
+    // Otherwise choose a corner.
+    if (move === -1) {
+        const corners = [0, 2, 6, 8].filter(i => cells[i] === "");
+
+        if (corners.length > 0) {
+            move = corners[Math.floor(Math.random() * corners.length)];
+        }
+    }
+
+    // Otherwise choose any remaining cell.
+    if (move === -1) {
+        const available = cells
+            .map((cell, index) => cell === "" ? index : -1)
+            .filter(index => index !== -1);
+
+        if (available.length > 0) {
+            move = available[Math.floor(Math.random() * available.length)];
+        }
+    }
+
+    if (move !== -1) {
+        makeMove(move);
+    }
+
+    // Enable empty cells again for the player's next turn.
+    if (gameActive) {
+        board.forEach((cell, index) => {
+            cell.disabled = cells[index] !== "";
+        });
+    }
+}
+
+
+function findBestMove(player) {
+    for (let i = 0; i < 9; i++) {
+        if (cells[i] === "") {
+            cells[i] = player;
+            const wins = getWinner();
+            cells[i] = "";
+
+            if (wins) return i;
+        }
+    }
+
+    return -1;
+}
+
+function finishGame(result, winningLine = []) {
+    gameActive = false;
+
+    if (result === "draw") {
+        scores.draw++;
+        statusText.textContent = "It's a Draw! 🤝";
+    } else {
+        scores[result]++;
+
+        winningLine.forEach(index => {
+            board[index].classList.add("win");
+        });
+
+        if (gameMode.value === "computer") {
+            statusText.textContent =
+                result === "X"
+                    ? "Congratulations! You Won! 🎉"
+                    : "Computer Won! Try Again!";
+        } else {
+            statusText.textContent = `Player ${result} Wins! 🎉`;
+        }
+
+        saveResult(result);
+    }
+
+    updateScoreboard();
+
+    board.forEach(cell => cell.disabled = true);
+}
+
+function saveResult(winner) {
+    let points = 0;
+
+    if (gameMode.value === "computer") {
+        points = winner === "X" ? 100 : 10;
+    } else {
+        points = 100;
+    }
+
+    if (points > bestScore) {
+        bestScore = points;
+
+        localStorage.setItem(
+            "arifaBestTicTacToeScore",
+            bestScore
+        );
+
+        bestScoreText.textContent = bestScore;
+    }
+
+    // Save results to the website leaderboard only in
+    // Player vs Computer mode, so the player profile is accurate.
+    if (gameMode.value === "computer") {
+        try {
+            const profile = JSON.parse(
+                localStorage.getItem("arifaPlayerProfile") || "{}"
+            );
+
+            const playerName = profile.name || "Guest Player";
+
+            let gameScores = JSON.parse(
+                localStorage.getItem("arifaGameScores") || "[]"
+            );
+
+            gameScores.push({
+                player: playerName,
+                game: "Tic Tac Toe",
+                score: points
+            });
+
+            localStorage.setItem(
+                "arifaGameScores",
+                JSON.stringify(gameScores)
+            );
+        } catch (error) {
+            console.log("Unable to save leaderboard score.", error);
+        }
+    }
+}
+
+function resetBoard() {
+    cells = Array(9).fill("");
+    currentPlayer = "X";
+    gameActive = true;
+
+    board.forEach(cell => {
+        cell.textContent = "";
+        cell.disabled = false;
+        cell.classList.remove("win");
+    });
+
+    updateStatus();
+}
+
+function restartGame() {
+    resetBoard();
+}
+
+function newGame() {
+    scores = { X: 0, O: 0, draw: 0 };
+    updateScoreboard();
+    resetBoard();
+}
+
+board.forEach((cell, index) => {
+    cell.addEventListener("click", () => {
+        if (
+            gameMode.value === "computer" &&
+            currentPlayer === "O"
+        ) {
+            return;
+        }
+
+        makeMove(index);
+    });
+});
+
+document.getElementById("restartBtn")
+    .addEventListener("click", restartGame);
+
+document.getElementById("newGameBtn")
+    .addEventListener("click", newGame);
+
+gameMode.addEventListener("change", () => {
+    newGame();
+    updateScoreboard();
+});
+
+updateScoreboard();
+updateStatus();
+</script>
+<script src="../js/storage.js"></script>
+<script src="../js/script.js"></script>
+</body>
+</html>

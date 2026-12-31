@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ping Pong | ARIFA GAME ZONE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+:root {
+    --bg: #100D18;
+    --card: #1C1725;
+    --gold: #E8BD72;
+    --cream: #F7F1E8;
+    --text: #BFB6AA;
+    --green: #75D69A;
+    --border: rgba(232,189,114,0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--cream);
+    min-height: 100vh;
+}
+
+header {
+    background: #09070E;
+    padding: 19px 7%;
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 25px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold);
+}
+
+.page-heading {
+    text-align: center;
+    padding: 45px 20px 25px;
+}
+
+.page-heading .tag {
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.page-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 45px);
+    margin: 12px 0;
+}
+
+.page-heading p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.game-container {
+    max-width: 850px;
+    width: 92%;
+    margin: 10px auto 60px;
+    padding: 25px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.score-board {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.score-box {
+    flex: 1;
+    min-width: 120px;
+    background: #100D18;
+    padding: 15px;
+    text-align: center;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.score-box span {
+    display: block;
+    color: var(--text);
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.score-box strong {
+    font-size: 24px;
+    color: var(--gold);
+}
+
+.canvas-wrapper {
+    display: flex;
+    justify-content: center;
+    background: #09070E;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    background: #111A19;
+    border-radius: 8px;
+    border: 2px solid rgba(232,189,114,0.35);
+}
+
+.status {
+    text-align: center;
+    margin: 20px 0;
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 20px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 7px;
+    background: var(--gold);
+    color: #171018;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #F7D69B;
+    transform: translateY(-2px);
+}
+
+.btn.secondary {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+}
+
+.btn.secondary:hover {
+    background: rgba(232,189,114,0.12);
+}
+
+.mobile-controls {
+    display: none;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.control-group {
+    display: flex;
+    gap: 8px;
+}
+
+.arrow-btn {
+    width: 65px;
+    height: 48px;
+    background: #30263A;
+    border: 1px solid var(--border);
+    color: var(--gold);
+    font-size: 21px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.arrow-btn:active {
+    background: #51405E;
+}
+
+.instructions {
+    margin-top: 25px;
+    padding: 18px;
+    background: #100D18;
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.instructions h3 {
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    background: #09070E;
+    color: var(--text);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 17px 5%;
+    }
+
+    .navbar {
+        justify-content: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .game-container {
+        padding: 15px;
+    }
+
+    .mobile-controls {
+        display: flex;
+    }
+
+    .page-heading {
+        padding-top: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+
+        <a href="../index.html" class="logo">
+            ARIFA GAME ZONE
+        </a>
+
+        <div class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="../about.html">About</a>
+            <a href="../games.html" class="active">Games</a>
+            <a href="../categories.html">Categories</a>
+            <a href="../leaderboard.html">Leaderboard</a>
+            <a href="../contact.html">Contact</a>
+        </div>
+
+    </nav>
+</header>
+
+
+<section class="page-heading">
+
+    <div class="tag">CLASSIC SPORTS GAME</div>
+
+    <h1>Ping Pong</h1>
+
+    <p>Challenge the computer and become the Ping Pong champion!</p>
+
+</section>
+
+
+<main class="game-container">
+
+    <div class="score-board">
+
+        <div class="score-box">
+            <span>YOUR SCORE</span>
+            <strong id="playerScore">0</strong>
+        </div>
+
+        <div class="score-box">
+            <span>COMPUTER SCORE</span>
+            <strong id="computerScore">0</strong>
+        </div>
+
+        <div class="score-box">
+            <span>BEST SCORE</span>
+            <strong id="bestScore">0</strong>
+        </div>
+
+    </div>
+
+
+    <div class="canvas-wrapper">
+
+        <canvas id="gameCanvas" width="650" height="400"></canvas>
+
+    </div>
+
+
+    <div class="status" id="status">
+        Press Start Game to begin!
+    </div>
+
+
+    <div class="controls">
+
+        <button class="btn" id="startBtn">
+            Start Game
+        </button>
+
+        <button class="btn secondary" id="pauseBtn">
+            Pause
+        </button>
+
+        <button class="btn secondary" id="restartBtn">
+            Restart
+        </button>
+
+    </div>
+
+
+    <!-- Mobile Controls -->
+
+    <div class="mobile-controls">
+
+        <div>
+            <p style="color:#E8BD72;font-size:12px;margin-bottom:8px;">
+                YOUR PADDLE
+            </p>
+
+            <div class="control-group">
+                <button class="arrow-btn" id="upBtn">▲</button>
+                <button class="arrow-btn" id="downBtn">▼</button>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="instructions">
+
+        <h3>How to Play</h3>
+
+        <p>⬆️ Move your paddle upward using the Up Arrow key.</p>
+
+        <p>⬇️ Move your paddle downward using the Down Arrow key.</p>
+
+        <p>🏓 Hit the ball to send it towards the computer.</p>
+
+        <p>🏆 Score points when the computer misses the ball.</p>
+
+        <p>🎯 First player to reach 5 points wins!</p>
+
+        <p>⏸️ Use Pause and Resume whenever you need.</p>
+
+    </div>
+
+</main>
+
+
+<footer>
+    © 2026 ARIFA GAME ZONE. All Rights Reserved.
+    Designed & Developed by Arifa.
+</footer>
+
+
+<script>
+
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const playerScoreElement = document.getElementById("playerScore");
+const computerScoreElement = document.getElementById("computerScore");
+const bestScoreElement = document.getElementById("bestScore");
+
+const statusElement = document.getElementById("status");
+
+const startBtn = document.getElementById("startBtn");
+const pauseBtn = document.getElementById("pauseBtn");
+const restartBtn = document.getElementById("restartBtn");
+
+const WIDTH = canvas.width;
+const HEIGHT = canvas.height;
+
+const paddleWidth = 13;
+const paddleHeight = 90;
+
+const winningScore = 5;
+
+let player;
+let computer;
+let ball;
+
+let playerScore = 0;
+let computerScore = 0;
+let bestScore = 0;
+
+let gameRunning = false;
+let gameOver = false;
+let paused = false;
+
+let animationId = null;
+let lastTime = 0;
+
+let upPressed = false;
+let downPressed = false;
+
+try {
+
+    bestScore = Number(
+        localStorage.getItem("arifaBestPingPongScore")
+    ) || 0;
+
+} catch (error) {
+
+    bestScore = 0;
+
+}
+
+bestScoreElement.textContent = bestScore;
+
+
+// Initialize paddles
+
+function createPaddles() {
+
+    player = {
+        x: 25,
+        y: HEIGHT / 2 - paddleHeight / 2,
+        width: paddleWidth,
+        height: paddleHeight,
+        speed: 6
+    };
+
+    computer = {
+        x: WIDTH - 25 - paddleWidth,
+        y: HEIGHT / 2 - paddleHeight / 2,
+        width: paddleWidth,
+        height: paddleHeight,
+        speed: 4.2
+    };
+
+}
+
+
+// Initialize ball
+
+function createBall(direction = 1) {
+
+    ball = {
+        x: WIDTH / 2,
+        y: HEIGHT / 2,
+        radius: 9,
+        speedX: 5 * direction,
+        speedY: (Math.random() * 4 - 2)
+    };
+
+}
+
+
+// Draw background
+
+function drawBackground() {
+
+    ctx.fillStyle = "#111A19";
+    ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+    // Center line
+
+    ctx.strokeStyle = "rgba(232,189,114,0.4)";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([10, 10]);
+
+    ctx.beginPath();
+    ctx.moveTo(WIDTH / 2, 0);
+    ctx.lineTo(WIDTH / 2, HEIGHT);
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+
+    // Center circle
+
+    ctx.beginPath();
+    ctx.arc(WIDTH / 2, HEIGHT / 2, 65, 0, Math.PI * 2);
+
+    ctx.strokeStyle = "rgba(232,189,114,0.25)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+}
+
+
+// Draw paddle
+
+function drawPaddle(paddle, color) {
+
+    ctx.fillStyle = color;
+
+    ctx.beginPath();
+
+    ctx.roundRect(
+        paddle.x,
+        paddle.y,
+        paddle.width,
+        paddle.height,
+        7
+    );
+
+    ctx.fill();
+
+}
+
+
+// Draw ball
+
+function drawBall() {
+
+    ctx.fillStyle = "#E8BD72";
+
+    ctx.shadowColor = "#E8BD72";
+    ctx.shadowBlur = 15;
+
+    ctx.beginPath();
+
+    ctx.arc(
+        ball.x,
+        ball.y,
+        ball.radius,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fill();
+
+    ctx.shadowBlur = 0;
+
+}
+
+
+// Draw score on game board
+
+function drawBoardScore() {
+
+    ctx.textAlign = "center";
+
+    ctx.fillStyle = "rgba(247,241,232,0.12)";
+
+    ctx.font = "bold 65px DM Sans";
+
+    ctx.fillText(playerScore, WIDTH / 2 - 80, 75);
+
+    ctx.fillText(computerScore, WIDTH / 2 + 80, 75);
+
+}
+
+
+// Draw everything
+
+function drawGame() {
+
+    drawBackground();
+
+    drawBoardScore();
+
+    drawPaddle(player, "#E8BD72");
+
+    drawPaddle(computer, "#75D69A");
+
+    drawBall();
+
+    if (!gameRunning) {
+
+        ctx.fillStyle = "rgba(9,7,14,0.72)";
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+        ctx.textAlign = "center";
+
+        ctx.fillStyle = "#E8BD72";
+        ctx.font = "bold 34px DM Sans";
+
+        let heading = "PING PONG";
+
+        if (gameOver) {
+
+            heading = playerScore >= winningScore
+                ? "YOU WIN!"
+                : "GAME OVER";
+
+        } else if (paused) {
+
+            heading = "PAUSED";
+
+        }
+
+        ctx.fillText(
+            heading,
+            WIDTH / 2,
+            HEIGHT / 2 - 10
+        );
+
+        ctx.fillStyle = "#F7F1E8";
+        ctx.font = "16px DM Sans";
+
+        let message = "Press Start Game";
+
+        if (gameOver) {
+
+            message = "Press Restart to play again";
+
+        } else if (paused) {
+
+            message = "Press Resume to continue";
+
+        }
+
+        ctx.fillText(
+            message,
+            WIDTH / 2,
+            HEIGHT / 2 + 30
+        );
+
+    }
+
+}
+
+
+// Update score display
+
+function updateScoreDisplay() {
+
+    playerScoreElement.textContent = playerScore;
+
+    computerScoreElement.textContent = computerScore;
+
+}
+
+
+// Move player paddle
+
+function movePlayer(deltaTime) {
+
+    const movement = player.speed * deltaTime / 16.67;
+
+    if (upPressed) {
+        player.y -= movement;
+    }
+
+    if (downPressed) {
+        player.y += movement;
+    }
+
+    player.y = Math.max(
+        0,
+        Math.min(HEIGHT - paddleHeight, player.y)
+    );
+
+}
+
+
+// Computer AI
+
+function moveComputer(deltaTime) {
+
+    const targetY = ball.y - paddleHeight / 2;
+
+    const movement = computer.speed * deltaTime / 16.67;
+
+    if (computer.y + paddleHeight / 2 < ball.y - 10) {
+
+        computer.y += movement;
+
+    } else if (computer.y + paddleHeight / 2 > ball.y + 10) {
+
+        computer.y -= movement;
+
+    }
+
+    computer.y = Math.max(
+        0,
+        Math.min(HEIGHT - paddleHeight, computer.y)
+    );
+
+}
+
+
+// Ball and paddle collision
+
+function checkPaddleCollision(paddle, isPlayer) {
+
+    if (
+
+        ball.x - ball.radius < paddle.x + paddle.width &&
+        ball.x + ball.radius > paddle.x &&
+        ball.y + ball.radius > paddle.y &&
+        ball.y - ball.radius < paddle.y + paddle.height
+
+    ) {
+
+        if (isPlayer && ball.speedX < 0) {
+
+            ball.speedX = Math.abs(ball.speedX) + 0.3;
+
+        } else if (!isPlayer && ball.speedX > 0) {
+
+            ball.speedX = -Math.abs(ball.speedX) - 0.3;
+
+        }
+
+        const paddleCenter = paddle.y + paddle.height / 2;
+
+        const hitPosition =
+            (ball.y - paddleCenter) / (paddle.height / 2);
+
+        ball.speedY = hitPosition * 5;
+
+        // Increase ball speed gradually
+
+        ball.speedX = Math.sign(ball.speedX) *
+            Math.min(Math.abs(ball.speedX), 9);
+
+        // Prevent ball from staying inside paddle
+
+        if (isPlayer) {
+            ball.x = paddle.x + paddle.width + ball.radius;
+        } else {
+            ball.x = paddle.x - ball.radius;
+        }
+
+    }
+
+}
+
+
+// Update ball
+
+function updateBall(deltaTime) {
+
+    const multiplier = deltaTime / 16.67;
+
+    ball.x += ball.speedX * multiplier;
+
+    ball.y += ball.speedY * multiplier;
+
+    // Top and bottom collision
+
+    if (ball.y - ball.radius <= 0) {
+
+        ball.y = ball.radius;
+
+        ball.speedY = Math.abs(ball.speedY);
+
+    }
+
+    if (ball.y + ball.radius >= HEIGHT) {
+
+        ball.y = HEIGHT - ball.radius;
+
+        ball.speedY = -Math.abs(ball.speedY);
+
+    }
+
+    checkPaddleCollision(player, true);
+
+    checkPaddleCollision(computer, false);
+
+    // Computer misses
+
+    if (ball.x - ball.radius > WIDTH) {
+
+        playerScore++;
+
+        updateScoreDisplay();
+
+        if (playerScore > bestScore) {
+
+            bestScore = playerScore;
+
+            bestScoreElement.textContent = bestScore;
+
+            try {
+
+                localStorage.setItem(
+                    "arifaBestPingPongScore",
+                    bestScore
+                );
+
+            } catch (error) {
+
+                console.log("Could not save best score.");
+
+            }
+
+        }
+
+        if (playerScore >= winningScore) {
+
+            endGame();
+
+        } else {
+
+            createBall(-1);
+
+            statusElement.textContent = "Great shot! You scored.";
+
+        }
+
+    }
+
+    // Player misses
+
+    if (ball.x + ball.radius < 0) {
+
+        computerScore++;
+
+        updateScoreDisplay();
+
+        if (computerScore >= winningScore) {
+
+            endGame();
+
+        } else {
+
+            createBall(1);
+
+            statusElement.textContent = "Computer scored! Keep trying.";
+
+        }
+
+    }
+
+}
+
+
+// Main update
+
+function updateGame(deltaTime) {
+
+    movePlayer(deltaTime);
+
+    moveComputer(deltaTime);
+
+    updateBall(deltaTime);
+
+}
+
+
+// Animation loop
+
+function gameLoop(timestamp) {
+
+    if (!gameRunning) return;
+
+    if (!lastTime) {
+        lastTime = timestamp;
+    }
+
+    const deltaTime = Math.min(timestamp - lastTime, 40);
+
+    lastTime = timestamp;
+
+    updateGame(deltaTime);
+
+    drawGame();
+
+    if (gameRunning) {
+
+        animationId = requestAnimationFrame(gameLoop);
+
+    }
+
+}
+
+
+// Save score to leaderboard
+
+function saveLeaderboardScore() {
+
+    if (playerScore <= 0) return;
+
+    try {
+
+        let scores = JSON.parse(
+            localStorage.getItem("arifaGameScores") || "[]"
+        );
+
+        if (!Array.isArray(scores)) {
+            scores = [];
+        }
+
+        const profile = JSON.parse(
+            localStorage.getItem("arifaPlayerProfile") || "{}"
+        );
+
+        scores.push({
+
+            player: profile.name || "Guest Player",
+
+            game: "Ping Pong",
+
+            score: playerScore
+
+        });
+
+        localStorage.setItem(
+            "arifaGameScores",
+            JSON.stringify(scores)
+        );
+
+    } catch (error) {
+
+        console.log("Could not save leaderboard score.");
+
+    }
+
+}
+
+
+// End game
+
+function endGame() {
+
+    gameRunning = false;
+
+    gameOver = true;
+
+    cancelAnimationFrame(animationId);
+
+    saveLeaderboardScore();
+
+    statusElement.textContent =
+        playerScore >= winningScore
+        ? "Congratulations! You won the match!"
+        : "Computer won! Try again.";
+
+    startBtn.textContent = "Play Again";
+
+    drawGame();
+
+}
+
+
+// Start game
+
+function startGame() {
+
+    if (gameRunning) return;
+
+    if (gameOver) {
+
+        resetGame();
+
+    }
+
+    gameRunning = true;
+
+    paused = false;
+
+    startBtn.textContent = "Resume";
+
+    pauseBtn.textContent = "Pause";
+
+    statusElement.textContent = "Match started! Good luck.";
+
+    lastTime = 0;
+
+    animationId = requestAnimationFrame(gameLoop);
+
+}
+
+
+// Pause game
+
+function pauseGame() {
+
+    if (!gameRunning) return;
+
+    gameRunning = false;
+
+    paused = true;
+
+    cancelAnimationFrame(animationId);
+
+    startBtn.textContent = "Resume";
+
+    statusElement.textContent = "Game paused.";
+
+    drawGame();
+
+}
+
+
+// Reset game
+
+function resetGame() {
+
+    cancelAnimationFrame(animationId);
+
+    createPaddles();
+
+    createBall(Math.random() > 0.5 ? 1 : -1);
+
+    playerScore = 0;
+
+    computerScore = 0;
+
+    gameRunning = false;
+
+    gameOver = false;
+
+    paused = false;
+
+    upPressed = false;
+
+    downPressed = false;
+
+    updateScoreDisplay();
+
+    startBtn.textContent = "Start Game";
+
+    pauseBtn.textContent = "Pause";
+
+    statusElement.textContent = "Press Start Game to begin!";
+
+    drawGame();
+
+}
+
+
+// Keyboard controls
+
+document.addEventListener("keydown", function(event) {
+
+    const key = event.key.toLowerCase();
+
+    if (
+        key === "arrowup" ||
+        key === "arrowdown" ||
+        key === "w" ||
+        key === "s" ||
+        key === " "
+    ) {
+
+        event.preventDefault();
+
+    }
+
+    if (key === "arrowup" || key === "w") {
+
+        upPressed = true;
+
+    }
+
+    if (key === "arrowdown" || key === "s") {
+
+        downPressed = true;
+
+    }
+
+    if (key === " ") {
+
+        if (gameRunning) {
+
+            pauseGame();
+
+        } else if (!gameOver) {
+
+            startGame();
+
+        }
+
+    }
+
+});
+
+
+document.addEventListener("keyup", function(event) {
+
+    const key = event.key.toLowerCase();
+
+    if (key === "arrowup" || key === "w") {
+
+        upPressed = false;
+
+    }
+
+    if (key === "arrowdown" || key === "s") {
+
+        downPressed = false;
+
+    }
+
+});
+
+
+// Mobile controls
+
+function setupMobileButton(button, direction) {
+
+    button.addEventListener("pointerdown", function(event) {
+
+        event.preventDefault();
+
+        if (direction === "up") {
+            upPressed = true;
+        }
+
+        if (direction === "down") {
+            downPressed = true;
+        }
+
+    });
+
+    function release() {
+
+        if (direction === "up") {
+            upPressed = false;
+        }
+
+        if (direction === "down") {
+            downPressed = false;
+        }
+
+    }
+
+    button.addEventListener("pointerup", release);
+
+    button.addEventListener("pointerleave", release);
+
+    button.addEventListener("pointercancel", release);
+
+}
+
+setupMobileButton(
+    document.getElementById("upBtn"),
+    "up"
+);
+
+setupMobileButton(
+    document.getElementById("downBtn"),
+    "down"
+);
+
+
+// Buttons
+
+startBtn.addEventListener("click", startGame);
+
+pauseBtn.addEventListener("click", pauseGame);
+
+restartBtn.addEventListener("click", function() {
+
+    resetGame();
+
+    startGame();
+
+});
+
+
+// Initial screen
+
+resetGame();
+
+</script>
+<script src="../js/storage.js"></script>
+<script src="../js/script.js"></script>
+</body>
+</html>

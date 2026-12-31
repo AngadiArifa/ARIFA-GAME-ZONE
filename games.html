@@ -1,0 +1,1309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Games Library | ARIFA GAME ZONE</title>
+
+    <meta name="description" content="Explore arcade, racing, puzzle, memory and classic browser games at ARIFA GAME ZONE.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #100D18;
+            color: #F7F1E8;
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #100D18;
+            border-bottom: 1px solid rgba(232,189,114,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            min-height: 82px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 800;
+            color: #E8BD72;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: #F7F1E8;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #F7F1E8;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #E8BD72;
+        }
+
+        .nav-button {
+            background: #E8BD72;
+            color: #100D18 !important;
+            padding: 11px 23px;
+            border-radius: 5px;
+            font-weight: 800 !important;
+        }
+
+        .nav-button:hover {
+            background: #F7D79E;
+        }
+
+       
+/* PAGE HERO */
+
+.page-hero {
+    min-height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(16,13,24,0.35),
+            rgba(16,13,24,0.55)
+        ),
+        url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1800&q=85');
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 1000px;
+    padding: 65px 20px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.hero-label {
+    color: #E8BD72;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.page-hero h1 {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 6vw, 65px);
+    margin: 0 auto 15px;
+    text-align: center !important;
+    position: relative;
+    left: 0;
+    transform: none;
+}
+
+.page-hero h1 span {
+    color: #E8BD72;
+}
+
+.page-hero p {
+    color: #D2C9BD;
+    max-width: 650px;
+    margin: 0 auto;
+    font-size: 15px;
+    text-align: center;
+}
+
+
+
+        /* INTRO */
+
+        .intro {
+            padding: 70px 0 35px;
+            text-align: center;
+        }
+
+        .section-label {
+            color: #E8BD72;
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4vw, 42px);
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            max-width: 650px;
+            color: #BFB6AA;
+            font-size: 14px;
+            margin: auto;
+        }
+
+        /* FILTER BUTTONS */
+
+        .filter-section {
+            padding: 25px 0 45px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .filter-btn {
+            border: 1px solid rgba(232,189,114,0.5);
+            background: #1C1725;
+            color: #F7F1E8;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #E8BD72;
+            color: #100D18;
+        }
+
+        /* GAMES GRID */
+
+        .games-section {
+            padding: 20px 0 90px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .game-card {
+            background: #1C1725;
+            border: 1px solid rgba(232,189,114,0.15);
+            border-radius: 9px;
+            overflow: hidden;
+            transition: 0.35s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            border-color: #E8BD72;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+        }
+
+        .game-image {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .game-card:hover .game-image img {
+            transform: scale(1.08);
+        }
+
+        .game-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #E8BD72;
+            color: #100D18;
+            padding: 6px 13px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .game-number {
+            position: absolute;
+            bottom: 12px;
+            right: 15px;
+            color: white;
+            background: rgba(16,13,24,0.8);
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .game-info {
+            padding: 23px;
+        }
+
+        .game-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .game-info p {
+            color: #BFB6AA;
+            font-size: 13px;
+            min-height: 65px;
+            margin-bottom: 17px;
+        }
+
+        .game-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 15px;
+        }
+
+        .game-type {
+            color: #C8BDAF;
+            font-size: 12px;
+        }
+
+        .play-btn {
+            background: #E8BD72;
+            color: #100D18;
+            padding: 9px 17px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 800;
+            transition: 0.3s;
+        }
+
+        .play-btn:hover {
+            background: #F7D79E;
+        }
+
+        .game-card.hidden {
+            display: none;
+        }
+
+        /* PLAYING INFORMATION */
+
+        .info-section {
+            background: #171320;
+            padding: 80px 0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .info-card {
+            background: #211B2B;
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 3px solid #E8BD72;
+        }
+
+        .info-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: #E8BD72;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .info-card p {
+            color: #BFB6AA;
+            font-size: 13px;
+        }
+
+        /* CTA */
+
+        .cta-section {
+            padding: 75px 20px;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 37px;
+            margin-bottom: 13px;
+        }
+
+        .cta-section p {
+            color: #BFB6AA;
+            margin-bottom: 25px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: #E8BD72;
+            color: #100D18;
+            padding: 13px 27px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .cta-btn:hover {
+            background: #F7D79E;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #0B0910;
+            padding: 50px 0 20px;
+            border-top: 1px solid rgba(232,189,114,0.2);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 45px;
+            padding-bottom: 35px;
+        }
+
+        .footer-about p {
+            color: #BFB6AA;
+            font-size: 13px;
+            margin-top: 15px;
+            max-width: 350px;
+        }
+
+        .footer-column h3 {
+            color: #E8BD72;
+            font-size: 16px;
+            margin-bottom: 17px;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #BFB6AA;
+            font-size: 13px;
+            margin-bottom: 11px;
+            transition: 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: #E8BD72;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            color: #A69D92;
+            font-size: 12px;
+        }
+
+        .copyright span {
+            color: #E8BD72;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 950px) {
+
+            .navbar {
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 18px 0;
+            }
+
+            .nav-links {
+                gap: 18px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .games-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .info-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                gap: 15px;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .nav-links {
+                gap: 13px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .nav-button {
+                padding: 8px 13px;
+            }
+
+            .games-grid,
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .game-image {
+                height: 210px;
+            }
+
+            .game-info p {
+                min-height: auto;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .cta-section h2 {
+                font-size: 29px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+                ARIFA <span>GAME ZONE</span>
+            </a>
+
+            <nav>
+
+                <ul class="nav-links">
+
+                    <li><a href="index.html">Home</a></li>
+
+                    <li><a href="about.html">About</a></li>
+
+                    <li><a href="games.html" class="active">Games</a></li>
+
+                    <li><a href="categories.html">Categories</a></li>
+
+                    <li><a href="leaderboard.html">Leaderboard</a></li>
+
+                    <li><a href="contact.html">Contact</a></li>
+
+                    <li><a href="games.html" class="nav-button">Play Now</a></li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- PAGE HERO -->
+
+    <section class="page-hero">
+
+        <div class="hero-content">
+
+            <div class="hero-label">
+                EXPLORE OUR COLLECTION
+            </div>
+
+            <h1>
+                Discover <span>Our Games</span>
+            </h1>
+
+            <p>
+                Explore exciting arcade, racing, puzzle and
+                classic games. Choose your favourite game
+                and get ready for a new challenge.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTRO -->
+
+    <section class="intro container">
+
+        <div class="section-label">
+            GAME LIBRARY
+        </div>
+
+        <h2 class="section-title">
+            Find Your Next Favourite Game
+        </h2>
+
+        <p class="section-description">
+            From quick casual challenges to exciting arcade
+            experiences, discover games designed to make
+            every visit enjoyable.
+        </p>
+
+    </section>
+
+
+    <!-- FILTER BUTTONS -->
+
+    <section class="filter-section">
+
+        <div class="container">
+
+            <div class="filter-buttons">
+
+                <button class="filter-btn active" data-filter="all">
+                    All Games
+                </button>
+
+                <button class="filter-btn" data-filter="arcade">
+                    Arcade
+                </button>
+
+                <button class="filter-btn" data-filter="racing">
+                    Racing
+                </button>
+
+                <button class="filter-btn" data-filter="puzzle">
+                    Puzzle
+                </button>
+
+                <button class="filter-btn" data-filter="sports">
+                    Sports
+                </button>
+
+                <button class="filter-btn" data-filter="brain">
+                    Brain Games
+                </button>
+
+                <button class="filter-btn" data-filter="classic">
+                    Classic
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- GAMES COLLECTION -->
+
+    <section class="games-section container">
+
+        <div class="games-grid">
+
+
+            <!-- GAME 1 -->
+
+            <div class="game-card" data-category="arcade">
+
+                <div class="game-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1614294149010-950b698f72c0?auto=format&fit=crop&w=900&q=85"
+                        alt="Snake Game">
+
+                    <span class="game-tag">ARCADE</span>
+
+                    <span class="game-number">GAME 01</span>
+
+                </div>
+
+                <div class="game-info">
+
+                    <h3>Snake Game</h3>
+
+                    <p>
+                        Control the snake, collect food and
+                        increase your score while avoiding
+                        obstacles and your own tail.
+                    </p>
+
+                    <div class="game-meta">
+
+                        <span class="game-type">Classic Arcade</span>
+
+                        <a href="games/snake.html" class="play-btn">
+                            Play Now →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- GAME 2 -->
+
+            <div class="game-card" data-category="racing">
+
+                <div class="game-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85"
+                        alt="Car Racing">
+
+                    <span class="game-tag">RACING</span>
+
+                    <span class="game-number">GAME 02</span>
+
+                </div>
+
+                <div class="game-info">
+
+                    <h3>Car Racing</h3>
+
+                    <p>
+                        Enjoy an exciting driving challenge,
+                        avoid obstacles and test your
+                        reaction skills on the road.
+                    </p>
+
+                    <div class="game-meta">
+
+                        <span class="game-type">Racing Challenge</span>
+
+                        <a href="games/racing.html" class="play-btn">
+                            Play Now →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- GAME 3 -->
+
+            <div class="game-card" data-category="sports">
+
+                <div class="game-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=format&fit=crop&w=900&q=85"
+                        alt="Ping Pong">
+
+                    <span class="game-tag">SPORTS</span>
+
+                    <span class="game-number">GAME 03</span>
+
+                </div>
+
+                <div class="game-info">
+
+                    <h3>Ping Pong</h3>
+
+                    <p>
+                        Test your timing and reflexes in
+                        this exciting table tennis inspired
+                        browser game.
+                    </p>
+
+                    <div class="game-meta">
+
+                        <span class="game-type">Sports Game</span>
+
+                        <a href="games/pingpong.html" class="play-btn">
+                            Play Now →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- GAME 4 -->
+
+            <div class="game-card" data-category="classic">
+
+                <div class="game-image">
+
+                    <img
+                        src="https://media.istockphoto.com/id/1385179059/photo/cubic-structure-of-the-particle-cubes-background-turquoise-abstract-design-3d-renderer.jpg?s=1024x1024&w=is&k=20&c=2-V8hzAX1NmrLFFw34SL6RfD-jSJCKx2IBNs7ho235M="
+                        alt="Brick Breaker">
+
+                    <span class="game-tag">CLASSIC</span>
+
+                    <span class="game-number">GAME 04</span>
+
+                </div>
+
+                <div class="game-info">
+
+                    <h3>Brick Breaker</h3>
+
+                    <p>
+                        Use a bouncing ball to break blocks
+                        and complete challenging levels.
+                    </p>
+
+                    <div class="game-meta">
+
+                        <span class="game-type">Arcade Classic</span>
+
+                        <a href="games/brickbreaker.html" class="play-btn">
+                            Play Now →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- GAME 5 -->
+
+            <div class="game-card" data-category="brain">
+
+                <div class="game-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1733297190207-06b9190381d5?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                        alt="Memory Card Game">
+
+                    <span class="game-tag">BRAIN GAME</span>
+
+                    <span class="game-number">GAME 05</span>
+
+                </div>
+
+                <div class="game-info">
+
+                    <h3>Memory Cards</h3>
+
+                    <p>
+                        Find matching card pairs and challenge
+                        your memory with this interactive game.
+                    </p>
+
+                    <div class="game-meta">
+
+                        <span class="game-type">Memory Challenge</span>
+
+                        <a href="games/memory.html" class="play-btn">
+                            Play Now →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- GAME 6 -->
+
+            <div class="game-card" data-category="puzzle">
+
+                <div class="game-image">
+
+                    <img
+                        src="https://media.istockphoto.com/id/876867758/photo/tic-tac-toe.jpg?s=1024x1024&w=is&k=20&c=qbjjy5GMH9QDEDeH3XJ9elN6ZqwdD2ghmKkSNIShmHc="
+                        alt="Tic Tac Toe">
+
+                    <span class="game-tag">PUZZLE</span>
+
+                    <span class="game-number">GAME 06</span>
+
+                </div>
+
+                <div class="game-info">
+
+                    <h3>Tic Tac Toe</h3>
+
+                    <p>
+                        Plan your moves and try to get three
+                        matching symbols in a row to win.
+                    </p>
+
+                    <div class="game-meta">
+
+                        <span class="game-type">Strategy Puzzle</span>
+
+                        <a href="games/tictactoe.html" class="play-btn">
+                            Play Now →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- GAME 7 -->
+
+            <div class="game-card" data-category="puzzle">
+
+                <div class="game-image">
+
+                    <img
+                        src="https://media.istockphoto.com/id/485822932/photo/puzzle-15.jpg?s=1024x1024&w=is&k=20&c=xsdQE6dEEctj2HdDK4qtYyAeFUSA6B19-Y7kR3-24G4="
+                        alt="Number Puzzle">
+
+                    <span class="game-tag">PUZZLE</span>
+
+                    <span class="game-number">GAME 07</span>
+
+                </div>
+
+                <div class="game-info">
+
+                    <h3>Number Puzzle</h3>
+
+                    <p>
+                        Arrange numbered tiles in the correct
+                        order and solve the puzzle challenge.
+                    </p>
+
+                    <div class="game-meta">
+
+                        <span class="game-type">Number Challenge</span>
+
+                        <a href="games/puzzle.html" class="play-btn">
+                            Play Now →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- GAME 8 -->
+
+            <div class="game-card" data-category="classic">
+
+                <div class="game-image">
+
+                    <img
+                        src="https://media.istockphoto.com/id/149000094/photo/rochambeau-rock-paper-scissors.jpg?s=1024x1024&w=is&k=20&c=4ajGrH3x8NvUWkPQM0UAHR0-AZqDkLKpoZ-7Bihmov0="
+                        alt="Rock Paper Scissors">
+
+                    <span class="game-tag">CLASSIC</span>
+
+                    <span class="game-number">GAME 08</span>
+
+                </div>
+
+                <div class="game-info">
+
+                    <h3>Rock Paper Scissors</h3>
+
+                    <p>
+                        Play the classic hand game against
+                        the computer and see who wins.
+                    </p>
+
+                    <div class="game-meta">
+
+                        <span class="game-type">Casual Game</span>
+
+                        <a href="games/rps.html" class="play-btn">
+                            Play Now →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- GAME 9 -->
+
+            <div class="game-card" data-category="arcade">
+
+                <div class="game-image">
+
+                    <img
+                        src="https://dotgears.com/img/fbf/ss_fbf_00.png"
+                        alt="Flappy Style Game">
+
+                    <span class="game-tag">ARCADE</span>
+
+                    <span class="game-number">GAME 09</span>
+
+                </div>
+
+                <div class="game-info">
+
+                    <h3>Flying Challenge</h3>
+
+                    <p>
+                        Guide your flying character through
+                        obstacles and try to achieve a
+                        higher score.
+                    </p>
+
+                    <div class="game-meta">
+
+                        <span class="game-type">Arcade Challenge</span>
+
+                        <a href="games/flappy.html" class="play-btn">
+                            Play Now →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- GAME 10 -->
+
+            <div class="game-card" data-category="brain">
+
+                <div class="game-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=900&q=85"
+                        alt="2048 Number Puzzle">
+
+                    <span class="game-tag">BRAIN GAME</span>
+
+                    <span class="game-number">GAME 10</span>
+
+                </div>
+
+                <div class="game-info">
+
+                    <h3>2048 Puzzle</h3>
+
+                    <p>
+                        Combine matching number tiles,
+                        plan your moves and reach the
+                        target number.
+                    </p>
+
+                    <div class="game-meta">
+
+                        <span class="game-type">Logic Puzzle</span>
+
+                        <a href="games/2048.html" class="play-btn">
+                            Play Now →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- GAME INFORMATION -->
+
+    <section class="info-section">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <div class="section-label">
+                    SIMPLE GAMING EXPERIENCE
+                </div>
+
+                <h2 class="section-title">
+                    How To Enjoy Our Games
+                </h2>
+
+                <p class="section-description">
+                    Getting started is simple. Choose a game
+                    and enjoy playing directly in your browser.
+                </p>
+
+            </div>
+
+
+            <div class="info-grid">
+
+
+                <div class="info-card">
+
+                    <h3>01. Choose A Game</h3>
+
+                    <p>
+                        Explore our game collection and
+                        select the game you want to play.
+                    </p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <h3>02. Start Playing</h3>
+
+                    <p>
+                        Open the selected game and follow
+                        its instructions and controls.
+                    </p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <h3>03. Track Your Score</h3>
+
+                    <p>
+                        Play again, improve your performance
+                        and save your best score in your browser.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CTA -->
+
+    <section class="cta-section">
+
+        <div class="container">
+
+            <div class="section-label">
+                LET THE FUN BEGIN
+            </div>
+
+            <h2>
+                Choose Your Game And Start Playing
+            </h2>
+
+            <p>
+                Discover new challenges and enjoy
+                your favourite browser games.
+            </p>
+
+            <a href="#featured-games" class="cta-btn">
+                Explore Collection
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-content">
+
+
+                <div class="footer-about">
+
+                    <a href="index.html" class="logo">
+                        ARIFA <span>GAME ZONE</span>
+                    </a>
+
+                    <p>
+                        A browser gaming platform created to bring
+                        entertainment, creativity and enjoyable
+                        gaming experiences together.
+                    </p>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h3>Quick Links</h3>
+
+                    <a href="index.html">Home</a>
+
+                    <a href="about.html">About Us</a>
+
+                    <a href="games.html">Games</a>
+
+                    <a href="categories.html">Categories</a>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h3>Explore</h3>
+
+                    <a href="leaderboard.html">Leaderboard</a>
+
+                    <a href="favourites.html">Favourites</a>
+
+                    <a href="profile.html">My Profile</a>
+
+                    <a href="contact.html">Contact</a>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="copyright">
+
+                <p>
+                    © 2026 ARIFA GAME ZONE.
+                    All Rights Reserved.
+                    <br>
+                    Designed & Developed by
+                    <span>Arifa</span>.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- CATEGORY FILTER JAVASCRIPT -->
+
+    <script>
+
+        const filterButtons = document.querySelectorAll(".filter-btn");
+
+        const gameCards = document.querySelectorAll(".game-card");
+
+        filterButtons.forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                filterButtons.forEach(btn => {
+                    btn.classList.remove("active");
+                });
+
+                this.classList.add("active");
+
+                const selectedCategory = this.dataset.filter;
+
+                gameCards.forEach(card => {
+
+                    const cardCategory = card.dataset.category;
+
+                    if (
+                        selectedCategory === "all" ||
+                        selectedCategory === cardCategory
+                    ) {
+
+                        card.classList.remove("hidden");
+
+                    } else {
+
+                        card.classList.add("hidden");
+
+                    }
+
+                });
+
+            });
+
+        });
+
+    </script>
+
+<script src="js/storage.js"></script>
+<script src="js/script.js"></script>
+</body>
+
+</html>

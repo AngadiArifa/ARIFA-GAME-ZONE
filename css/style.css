@@ -1,0 +1,1188 @@
+/* =========================================
+   ARIFA GAME ZONE - MAIN STYLESHEET
+   Designed & Developed by Arifa
+========================================= */
+
+
+/* =========================================
+   1. ROOT VARIABLES
+========================================= */
+
+:root {
+    --bg-dark: #100D18;
+    --bg-black: #08070C;
+    --bg-card: #1C1725;
+    --bg-card-hover: #292232;
+
+    --gold: #E8BD72;
+    --gold-light: #F7D69B;
+
+    --cream: #F7F1E8;
+    --text-light: #F7F1E8;
+    --text-muted: #BFB6AA;
+
+    --border: #403449;
+    --border-light: #51415D;
+
+    --transition: all 0.3s ease;
+
+    --container-width: 1240px;
+}
+
+
+/* =========================================
+   2. GLOBAL RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--bg-dark);
+    color: var(--text-light);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+ul {
+    list-style-position: inside;
+}
+
+.container {
+    width: 90%;
+    max-width: var(--container-width);
+    margin: auto;
+}
+
+
+/* =========================================
+   3. NAVIGATION BAR
+========================================= */
+
+header,
+.navbar {
+    width: 100%;
+    background: var(--bg-black);
+    border-bottom: 1px solid #302638;
+    position: relative;
+    z-index: 100;
+}
+
+.nav-container {
+    width: 90%;
+    max-width: var(--container-width);
+    margin: auto;
+
+    min-height: 82px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+}
+
+.logo {
+    color: var(--gold);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--cream);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold);
+}
+
+
+/* =========================================
+   4. SECTION COMMON STYLING
+========================================= */
+
+section {
+    padding: 75px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+.section-tag {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.section-heading p {
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+
+/* =========================================
+   5. HEADINGS AND TEXT
+========================================= */
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--cream);
+}
+
+h1,
+h2 {
+    font-family: 'Playfair Display', serif;
+}
+
+h1 {
+    font-size: 48px;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 36px;
+    line-height: 1.3;
+}
+
+h3 {
+    font-size: 21px;
+}
+
+p {
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+
+/* =========================================
+   6. BUTTONS
+========================================= */
+
+.btn,
+button.btn {
+    display: inline-block;
+
+    padding: 13px 27px;
+
+    background: var(--gold);
+    color: var(--bg-dark);
+
+    border: 1px solid var(--gold);
+    border-radius: 7px;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    transition: var(--transition);
+}
+
+.btn:hover,
+button.btn:hover {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+}
+
+.btn-outline:hover {
+    background: var(--gold);
+    color: var(--bg-dark);
+}
+
+.btn-dark {
+    background: var(--bg-black);
+    color: var(--cream);
+    border-color: var(--bg-black);
+}
+
+
+/* =========================================
+   7. HERO SECTION
+========================================= */
+
+.hero {
+    min-height: 580px;
+
+    display: flex;
+    align-items: center;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    position: relative;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(8, 7, 12, 0.95),
+        rgba(16, 13, 24, 0.75),
+        rgba(16, 13, 24, 0.25)
+    );
+}
+
+.hero-content {
+    width: 90%;
+    max-width: var(--container-width);
+    margin: auto;
+
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    max-width: 750px;
+    font-size: 58px;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    max-width: 600px;
+    font-size: 17px;
+    margin-bottom: 28px;
+    color: #E0D7CB;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+
+/* =========================================
+   8. GAME CARDS
+========================================= */
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.game-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.game-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.game-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.game-card:hover img {
+    transform: scale(1.04);
+}
+
+.game-card-content {
+    padding: 22px;
+}
+
+.game-card h3 {
+    color: var(--gold);
+    margin-bottom: 10px;
+    font-size: 21px;
+}
+
+.game-card p {
+    margin-bottom: 18px;
+    line-height: 1.7;
+}
+
+.game-category {
+    display: inline-block;
+    padding: 5px 12px;
+
+    background: #302638;
+    color: var(--gold);
+
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+
+    margin-bottom: 12px;
+}
+
+
+/* =========================================
+   9. CATEGORY CARDS
+========================================= */
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.category-card {
+    padding: 30px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    transition: var(--transition);
+}
+
+.category-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-6px);
+    background: var(--bg-card-hover);
+}
+
+.category-icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.category-card h3 {
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.category-card p {
+    margin-bottom: 15px;
+}
+
+
+/* =========================================
+   10. ABOUT SECTION
+========================================= */
+
+/* ABOUT SECTION FIX */
+
+.about-content {
+    width: 90%;
+    max-width: 1240px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+
+    align-items: center;
+}
+
+.about-image {
+    width: 100%;
+    min-width: 0;
+}
+
+.about-image img {
+    width: 100%;
+    height: 420px;
+
+    object-fit: contain;
+    object-position: center;
+
+    border-radius: 14px;
+    border: 1px solid #E8BD72;
+}
+
+.about-text {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+}
+
+.about-text h2 {
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    width: 100%;
+    margin-bottom: 18px;
+
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* FOUNDER SECTION - CORRECTED */
+
+.founder-section {
+    display: block;
+    width: 100%;
+    background: #171320;
+    padding: 90px 0;
+    border: none;
+    border-radius: 0;
+}
+
+/* Founder Image and Text Layout */
+
+.founder-grid {
+    width: 90%;
+    max-width: 1250px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 380px minmax(0, 1fr);
+
+    align-items: center;
+    gap: 65px;
+}
+
+.founder-image {
+    width: 100%;
+    height: 430px;
+    overflow: hidden;
+
+    border-radius: 10px;
+    border: 2px solid #E8BD72;
+    background: #211B2B;
+}
+
+.founder-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.founder-content {
+    width: 100%;
+    min-width: 0;
+}
+
+.founder-content h2 {
+    font-size: 42px;
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.founder-content p {
+    width: 100%;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+/* =========================================
+   12. FEATURES
+========================================= */
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    background: var(--bg-card);
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: var(--transition);
+}
+
+.feature-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+}
+
+.feature-card h3 {
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.feature-icon {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+
+/* =========================================
+   13. FORMS
+========================================= */
+
+.form-container {
+    max-width: 750px;
+    margin: auto;
+
+    padding: 35px;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+
+    padding: 14px;
+
+    background: var(--bg-dark);
+    border: 1px solid var(--border-light);
+    border-radius: 7px;
+
+    color: var(--cream);
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--gold);
+}
+
+.form-group textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+
+/* =========================================
+   14. PROFILE CARDS
+========================================= */
+
+.profile-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 30px;
+    text-align: center;
+}
+
+.profile-avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+
+    background: #302638;
+    border: 2px solid var(--gold);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 45px;
+    margin: 0 auto 20px;
+}
+
+.profile-card h2 {
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+
+/* =========================================
+   15. TABLES
+========================================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th {
+    background: var(--bg-black);
+    color: var(--gold);
+    font-size: 13px;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+tr:hover td {
+    background: #292232;
+}
+
+
+/* =========================================
+   16. CTA SECTION
+========================================= */
+
+.cta-section {
+    text-align: center;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    padding: 55px 25px;
+}
+
+.cta-section h2 {
+    margin-bottom: 15px;
+}
+
+.cta-section p {
+    max-width: 650px;
+    margin: 0 auto 25px;
+}
+
+
+/* =========================================
+   17. FOOTER
+========================================= */
+
+footer {
+    background: var(--bg-black);
+    border-top: 1px solid #302638;
+    padding: 45px 0 20px;
+}
+
+.footer-container {
+    width: 90%;
+    max-width: var(--container-width);
+    margin: auto;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 35px;
+    margin-bottom: 35px;
+}
+
+.footer-column h3 {
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.footer-column p {
+    line-height: 1.9;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column li {
+    margin-bottom: 10px;
+}
+
+.footer-column a {
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+
+.footer-column a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    font-size: 13px;
+}
+
+
+/* =========================================
+   18. FILTER BUTTONS
+========================================= */
+
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+
+    background: var(--bg-card);
+    color: var(--cream);
+
+    border: 1px solid var(--border);
+    border-radius: 25px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--bg-dark);
+}
+
+
+/* =========================================
+   19. EMPTY STATE
+========================================= */
+
+.empty-state {
+    text-align: center;
+    padding: 55px 20px;
+
+    background: var(--bg-card);
+    border: 1px dashed var(--border-light);
+    border-radius: 13px;
+}
+
+.empty-state h3 {
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.empty-state p {
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   20. ANIMATIONS
+========================================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.7s ease forwards;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.float {
+    animation: float 3s ease-in-out infinite;
+}
+
+
+/* =========================================
+   21. RESPONSIVE DESIGN
+========================================= */
+
+@media(max-width: 1000px) {
+
+    .games-grid,
+    .categories-grid,
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-content h1 {
+        font-size: 48px;
+    }
+
+    .nav-container {
+        flex-direction: column;
+        justify-content: center;
+        padding: 20px 0;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+@media(max-width: 768px) {
+
+    section {
+        padding: 55px 0;
+    }
+
+    .games-grid,
+    .categories-grid,
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .founder-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+    }
+
+    .hero {
+        min-height: 500px;
+    }
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .section-heading h2,
+    h2 {
+        font-size: 30px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media(max-width: 500px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .game-card img {
+        height: 190px;
+    }
+
+    .founder-section {
+        padding: 22px;
+    }
+
+    .founder-image img {
+        width: 210px;
+        height: 230px;
+    }
+
+    .form-container {
+        padding: 20px;
+    }
+
+    .btn {
+        padding: 11px 19px;
+    }
+}
+
+
+/* =========================================
+   22. ACCESSIBILITY
+========================================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+@media (max-width: 768px) {
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .about-image img {
+        height: 300px;
+    }
+
+    .about-text {
+        width: 100%;
+    }
+}
+@media (max-width: 768px) {
+
+    .founder-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .founder-image {
+        max-width: 380px;
+        height: 350px;
+        margin: auto;
+    }
+
+    .founder-content {
+        text-align: left;
+    }
+
+}
+/* =========================================
+   COMMON HERO BACKGROUND - ALL INNER PAGES
+========================================= */
+
+.hero,
+.page-hero {
+    min-height: 350px;
+    padding: 65px 8%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    position: relative;
+    isolation: isolate;
+
+    background:
+        linear-gradient(
+            rgba(16, 13, 24, 0.38),
+            rgba(16, 13, 24, 0.55)
+        ),
+        url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1800&q=85');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Remove old dark overlay */
+
+.hero::before,
+.page-hero::before {
+    display: none;
+}
+
+/* Keep hero text above background */
+
+.hero > div,
+.page-hero > div,
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Hero heading */
+
+.hero h1,
+.page-hero h1 {
+    color: #F7F1E8;
+}
+
+/* Hero paragraph */
+
+.hero p,
+.page-hero p {
+    color: #F0E9DF;
+}
+/* =========================================
+   COMMON CENTER HERO HEADING
+========================================= */
+
+.hero-content,
+.hero > div,
+.page-hero > div {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+/* Small Heading */
+
+.hero-tag,
+.hero-label {
+    display: inline-block;
+    color: #E8BD72;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Main Heading */
+
+.hero h1,
+.page-hero h1 {
+    width: 100%;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 6vw, 65px);
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+/* Gold Heading Text */
+
+.hero h1 span,
+.page-hero h1 span {
+    color: #E8BD72;
+}
+
+/* Description */
+
+.hero p,
+.page-hero p {
+    max-width: 650px;
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+    color: #F0E9DF;
+    font-size: 15px;
+    line-height: 1.8;
+}

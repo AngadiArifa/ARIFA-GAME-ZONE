@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Profile | ARIFA GAME ZONE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #100D18;
+    color: #F7F1E8;
+}
+
+/* NAVBAR */
+
+header {
+    background: #08070C;
+    padding: 20px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(232,189,114,0.2);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    color: #E8BD72;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #F7F1E8;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #E8BD72;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 300px;
+    padding: 65px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(16,13,24,0.25),
+            rgba(16,13,24,0.40)
+        ),
+        url('https://images.unsplash.com/photo-1616588589676-62b3bd4ff6d2?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');
+
+    background-position: center;
+    background-size: cover;
+}
+
+.hero-tag {
+    display: inline-block;
+    color: #E8BD72;
+    border: 1px solid rgba(232,189,114,0.7);
+    padding: 9px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 50px;
+    color: #F7F1E8;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #E8BD72;
+}
+
+.hero p {
+    color: #F0E9DF;
+    line-height: 1.8;
+}
+/* MAIN SECTION */
+
+.section {
+    padding: 65px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading small {
+    color: #E8BD72;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: #BFB6AA;
+    line-height: 1.7;
+}
+
+/* PROFILE CARD */
+
+.profile-card {
+    background: #1C1725;
+    border: 1px solid rgba(232,189,114,0.25);
+    border-radius: 15px;
+    padding: 35px;
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    margin-bottom: 40px;
+}
+
+.profile-avatar {
+    width: 130px;
+    height: 130px;
+    min-width: 130px;
+    border-radius: 50%;
+    background: #30283B;
+    border: 3px solid #E8BD72;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+}
+
+.profile-details h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.profile-details p {
+    color: #BFB6AA;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.member-badge {
+    display: inline-block;
+    margin-top: 13px;
+    background: rgba(232,189,114,0.13);
+    border: 1px solid rgba(232,189,114,0.3);
+    color: #E8BD72;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 55px;
+}
+
+.stat-card {
+    background: #1C1725;
+    border: 1px solid rgba(232,189,114,0.2);
+    padding: 27px 15px;
+    border-radius: 12px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: #E8BD72;
+}
+
+.stat-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.stat-card h3 {
+    color: #E8BD72;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.stat-card p {
+    color: #BFB6AA;
+    font-size: 12px;
+}
+
+/* PROFILE FORM */
+
+.profile-form {
+    max-width: 750px;
+    margin: auto;
+    background: #1C1725;
+    padding: 35px;
+    border: 1px solid rgba(232,189,114,0.2);
+    border-radius: 12px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    color: #E8BD72;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    background: #100D18;
+    border: 1px solid rgba(232,189,114,0.25);
+    border-radius: 6px;
+    padding: 14px;
+    color: #F7F1E8;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #E8BD72;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.gold-btn,
+.reset-btn {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 6px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.gold-btn {
+    background: #E8BD72;
+    color: #100D18;
+}
+
+.gold-btn:hover {
+    background: #F7F1E8;
+    transform: translateY(-2px);
+}
+
+.reset-btn {
+    background: transparent;
+    border: 1px solid #E8BD72;
+    color: #E8BD72;
+}
+
+.reset-btn:hover {
+    background: rgba(232,189,114,0.12);
+}
+
+/* RECENT ACTIVITY */
+
+.activity-box {
+    background: #1C1725;
+    border: 1px solid rgba(232,189,114,0.2);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.activity-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 25px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.activity-row:last-child {
+    border-bottom: none;
+}
+
+.activity-row h4 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.activity-row p {
+    color: #BFB6AA;
+    font-size: 12px;
+}
+
+.activity-score {
+    color: #E8BD72;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.empty-activity {
+    padding: 30px;
+    text-align: center;
+    color: #BFB6AA;
+    line-height: 1.8;
+}
+
+/* MESSAGE */
+
+.message {
+    margin-top: 20px;
+    color: #E8BD72;
+    font-size: 13px;
+    display: none;
+}
+
+/* FOOTER */
+
+footer {
+    background: #08070C;
+    padding: 30px 8%;
+    text-align: center;
+    border-top: 1px solid rgba(232,189,114,0.2);
+}
+
+footer p {
+    color: #BFB6AA;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+footer span {
+    color: #E8BD72;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width: 600px) {
+
+    header {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .nav-links {
+        gap: 12px 17px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+    }
+
+    .section {
+        padding: 45px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .profile-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 28px 18px;
+    }
+
+    .profile-details h2 {
+        font-size: 25px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .profile-form {
+        padding: 23px 17px;
+    }
+
+    .activity-row {
+        padding: 17px;
+    }
+
+}
+/* PROFILE HERO VISIBILITY FIX */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+}
+
+.hero::before,
+.hero::after {
+    z-index: 0 !important;
+}
+
+.hero > div {
+    position: relative;
+    z-index: 5;
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+.hero .hero-tag {
+    color: #E8BD72 !important;
+    opacity: 1 !important;
+}
+
+.hero h1 {
+    color: #F7F1E8 !important;
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+.hero h1 span {
+    color: #E8BD72 !important;
+}
+
+.hero p {
+    color: #F7F1E8 !important;
+    opacity: 1 !important;
+    filter: none !important;
+}
+/* PROFILE PAGE HERO FIX */
+
+.hero::before {
+    display: none !important;
+}
+
+.hero > div {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.hero-tag {
+    color: #E8BD72 !important;
+    opacity: 1 !important;
+}
+
+.hero h1 {
+    color: #F7F1E8 !important;
+    opacity: 1 !important;
+}
+
+.hero h1 span {
+    color: #E8BD72 !important;
+}
+
+.hero p {
+    color: #F7F1E8 !important;
+    opacity: 1 !important;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">ARIFA GAME ZONE</a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="games.html">Games</a>
+            <a href="categories.html">Categories</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="favourites.html">Favourites</a>
+            <a href="profile.html" class="active">Profile</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div>
+
+        <span class="hero-tag">YOUR GAMING IDENTITY</span>
+
+        <h1>My <span>Profile</span></h1>
+
+        <p>
+            Manage your player details, explore your gaming
+            statistics and track your achievements.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- PROFILE SECTION -->
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <small>PLAYER INFORMATION</small>
+
+        <h2>Welcome to Your Profile</h2>
+
+        <p>Your personal gaming dashboard.</p>
+
+    </div>
+
+
+    <!-- PROFILE CARD -->
+
+    <div class="profile-card">
+
+        <div class="profile-avatar">
+            👤
+        </div>
+
+        <div class="profile-details">
+
+            <h2 id="displayName">Guest Player</h2>
+
+            <p id="displayUsername">@guestplayer</p>
+
+            <p id="displayBio">
+                Welcome to ARIFA GAME ZONE!
+                Create your profile and start your gaming journey.
+            </p>
+
+            <span class="member-badge">
+                🎮 GAME ZONE PLAYER
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="section-heading">
+
+        <small>YOUR PERFORMANCE</small>
+
+        <h2>Gaming Statistics</h2>
+
+        <p>Track your overall gaming activity.</p>
+
+    </div>
+
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon">🎮</div>
+            <h3 id="totalGames">0</h3>
+            <p>Recorded Scores</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🏆</div>
+            <h3 id="highestScore">0</h3>
+            <p>Highest Score</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">❤️</div>
+            <h3 id="totalFavourites">0</h3>
+            <p>Favourite Games</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">⭐</div>
+            <h3 id="totalPoints">0</h3>
+            <p>Total Points</p>
+        </div>
+
+    </div>
+
+
+    <!-- EDIT PROFILE -->
+
+    <div class="section-heading">
+
+        <small>PERSONAL SETTINGS</small>
+
+        <h2>Edit Your Profile</h2>
+
+        <p>Update your player information below.</p>
+
+    </div>
+
+
+    <form class="profile-form" id="profileForm">
+
+        <div class="form-group">
+
+            <label for="playerName">Player Name</label>
+
+            <input
+                type="text"
+                id="playerName"
+                placeholder="Enter your name"
+                maxlength="35"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="username">Username</label>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter your username"
+                maxlength="25"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="bio">About Me</label>
+
+            <textarea
+                id="bio"
+                placeholder="Write something about yourself..."
+                maxlength="200"
+            ></textarea>
+
+        </div>
+
+
+        <div class="form-buttons">
+
+            <button type="submit" class="gold-btn">
+                Save Profile
+            </button>
+
+            <button type="reset" class="reset-btn">
+                Clear Form
+            </button>
+
+        </div>
+
+        <p class="message" id="successMessage">
+            Your profile has been saved successfully!
+        </p>
+
+    </form>
+
+
+    <!-- RECENT ACTIVITY -->
+
+    <div class="section-heading" style="margin-top:65px;">
+
+        <small>YOUR GAMING HISTORY</small>
+
+        <h2>Recent Activity</h2>
+
+        <p>Your latest recorded game scores.</p>
+
+    </div>
+
+
+    <div class="activity-box" id="activityBox">
+
+        <div class="empty-activity" id="emptyActivity">
+            No gaming activity yet.<br>
+            Start playing games to see your scores here!
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 <span>ARIFA GAME ZONE.</span> All Rights Reserved.
+        <br>
+        Designed & Developed by <span>Arifa.</span>
+    </p>
+
+</footer>
+
+
+<script>
+
+/* PROFILE STORAGE */
+
+const profileForm =
+    document.getElementById("profileForm");
+
+const successMessage =
+    document.getElementById("successMessage");
+
+
+function getProfile() {
+
+    try {
+
+        return JSON.parse(
+            localStorage.getItem("arifaPlayerProfile")
+        ) || {};
+
+    } catch (error) {
+
+        return {};
+
+    }
+
+}
+
+
+function loadProfile() {
+
+    const profile = getProfile();
+
+    document.getElementById("playerName").value =
+        profile.name || "";
+
+    document.getElementById("username").value =
+        profile.username || "";
+
+    document.getElementById("bio").value =
+        profile.bio || "";
+
+    document.getElementById("displayName").textContent =
+        profile.name || "Guest Player";
+
+    document.getElementById("displayUsername").textContent =
+        profile.username
+            ? "@" + profile.username
+            : "@guestplayer";
+
+    document.getElementById("displayBio").textContent =
+        profile.bio ||
+        "Welcome to ARIFA GAME ZONE! Create your profile and start your gaming journey.";
+
+}
+
+
+profileForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const profile = {
+
+        name: document.getElementById("playerName").value.trim(),
+
+        username: document.getElementById("username").value.trim(),
+
+        bio: document.getElementById("bio").value.trim()
+
+    };
+
+    if (!profile.name || !profile.username) {
+        return;
+    }
+
+    localStorage.setItem(
+        "arifaPlayerProfile",
+        JSON.stringify(profile)
+    );
+
+    loadProfile();
+
+    successMessage.style.display = "block";
+
+    setTimeout(() => {
+        successMessage.style.display = "none";
+    }, 3000);
+
+});
+
+
+/* GAME STATISTICS */
+
+function loadStatistics() {
+
+    let scores = [];
+    let favourites = [];
+
+    try {
+
+        scores = JSON.parse(
+            localStorage.getItem("arifaGameScores")
+        ) || [];
+
+        favourites = JSON.parse(
+            localStorage.getItem("arifaFavourites")
+        ) || [];
+
+    } catch (error) {
+
+        scores = [];
+        favourites = [];
+
+    }
+
+    if (!Array.isArray(scores)) scores = [];
+    if (!Array.isArray(favourites)) favourites = [];
+
+    const validScores = scores.filter(item =>
+        item &&
+        Number.isFinite(Number(item.score))
+    );
+
+    const totalGames = validScores.length;
+
+    const highestScore = validScores.length
+        ? Math.max(...validScores.map(item => Number(item.score)))
+        : 0;
+
+    const totalPoints = validScores.reduce(
+        (total, item) => total + Number(item.score),
+        0
+    );
+
+    document.getElementById("totalGames").textContent =
+        totalGames;
+
+    document.getElementById("highestScore").textContent =
+        highestScore.toLocaleString();
+
+    document.getElementById("totalFavourites").textContent =
+        favourites.length;
+
+    document.getElementById("totalPoints").textContent =
+        totalPoints.toLocaleString();
+
+}
+
+
+/* RECENT ACTIVITY */
+
+function loadRecentActivity() {
+
+    const activityBox =
+        document.getElementById("activityBox");
+
+    const emptyActivity =
+        document.getElementById("emptyActivity");
+
+    let scores = [];
+
+    try {
+
+        scores = JSON.parse(
+            localStorage.getItem("arifaGameScores")
+        ) || [];
+
+    } catch (error) {
+
+        scores = [];
+
+    }
+
+    if (!Array.isArray(scores)) scores = [];
+
+    const validScores = scores.filter(item =>
+        item &&
+        typeof item.game === "string" &&
+        Number.isFinite(Number(item.score))
+    );
+
+    activityBox.innerHTML = "";
+
+    if (validScores.length === 0) {
+
+        emptyActivity.style.display = "block";
+        activityBox.appendChild(emptyActivity);
+
+        return;
+
+    }
+
+    emptyActivity.style.display = "none";
+
+    validScores.slice(-5).reverse().forEach(item => {
+
+        const row = document.createElement("div");
+
+        row.className = "activity-row";
+
+        const details = document.createElement("div");
+
+        const title = document.createElement("h4");
+
+        title.textContent = item.game;
+
+        const description = document.createElement("p");
+
+        description.textContent = "Game score recorded";
+
+        const score = document.createElement("span");
+
+        score.className = "activity-score";
+
+        score.textContent =
+            Number(item.score).toLocaleString() + " Points";
+
+        details.appendChild(title);
+        details.appendChild(description);
+
+        row.appendChild(details);
+        row.appendChild(score);
+
+        activityBox.appendChild(row);
+
+    });
+
+}
+
+
+/* INITIAL LOAD */
+
+loadProfile();
+loadStatistics();
+loadRecentActivity();
+
+</script>
+<script src="js/storage.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

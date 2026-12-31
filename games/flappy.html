@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flying Challenge | ARIFA GAME ZONE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #100D18;
+    color: #F7F1E8;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    background: #08070C;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-bottom: 1px solid #302638;
+}
+
+.logo {
+    color: #E8BD72;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #E8BD72;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 55px 20px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.tag {
+    color: #E8BD72;
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    margin: 12px 0;
+}
+
+.heading p {
+    color: #BFB6AA;
+    line-height: 1.7;
+}
+
+.game-layout {
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    gap: 25px;
+    align-items: start;
+}
+
+.game-card,
+.info-card {
+    background: #1C1725;
+    border: 1px solid #352B40;
+    border-radius: 18px;
+    padding: 25px;
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+.score-box {
+    background: #100D18;
+    border-radius: 10px;
+    padding: 12px 20px;
+    text-align: center;
+}
+
+.score-box strong {
+    display: block;
+    color: #E8BD72;
+    font-size: 25px;
+}
+
+.score-box span {
+    color: #BFB6AA;
+    font-size: 11px;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    margin: auto;
+    background: #171C2B;
+    border: 2px solid #51415D;
+    border-radius: 12px;
+    touch-action: manipulation;
+    cursor: pointer;
+}
+
+.game-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: none;
+    background: #E8BD72;
+    color: #100D18;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #F7D69B;
+    transform: translateY(-2px);
+}
+
+.btn.secondary {
+    background: transparent;
+    border: 1px solid #E8BD72;
+    color: #E8BD72;
+}
+
+.status {
+    color: #E8BD72;
+    text-align: center;
+    font-size: 14px;
+    margin-top: 18px;
+    line-height: 1.7;
+}
+
+.info-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.info-card h3 {
+    color: #E8BD72;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.info-card p {
+    color: #BFB6AA;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.info-card ul {
+    padding-left: 20px;
+    color: #BFB6AA;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.info-card hr {
+    border: 0;
+    border-top: 1px solid #403449;
+    margin: 22px 0;
+}
+
+.best-score {
+    color: #E8BD72 !important;
+    font-size: 25px !important;
+    font-weight: 800;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 30px;
+    color: #E8BD72;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+footer {
+    background: #08070C;
+    border-top: 1px solid #302638;
+    text-align: center;
+    padding: 25px 15px;
+    color: #BFB6AA;
+    font-size: 13px;
+}
+
+@media(max-width: 800px) {
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+}
+
+@media(max-width: 500px) {
+    h1 {
+        font-size: 34px;
+    }
+
+    .game-card,
+    .info-card {
+        padding: 15px;
+    }
+
+    nav {
+        gap: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="../index.html" class="logo">ARIFA GAME ZONE</a>
+
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../games.html" class="active">Games</a>
+        <a href="../categories.html">Categories</a>
+        <a href="../leaderboard.html">Leaderboard</a>
+        <a href="../contact.html">Contact</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <div class="heading">
+        <span class="tag">ARCADE CHALLENGE</span>
+        <h1>Flying Challenge</h1>
+        <p>Fly through the obstacles and beat your highest score!</p>
+    </div>
+
+    <div class="game-layout">
+
+        <section class="game-card">
+
+            <div class="scoreboard">
+
+                <div class="score-box">
+                    <strong id="score">0</strong>
+                    <span>YOUR SCORE</span>
+                </div>
+
+                <div class="score-box">
+                    <strong id="bestScore">0</strong>
+                    <span>BEST SCORE</span>
+                </div>
+
+            </div>
+
+            <canvas id="gameCanvas" width="600" height="430"></canvas>
+
+            <p class="status" id="status">
+                Press Start Game to begin. Use Space, Click or Tap to fly.
+            </p>
+
+            <div class="game-controls">
+                <button class="btn" id="startBtn">Start Game</button>
+                <button class="btn secondary" id="restartBtn">Restart</button>
+            </div>
+
+        </section>
+
+        <aside class="info-card">
+
+            <h2>How to Play</h2>
+
+            <p>
+                Control your flying bird and guide it through the gaps
+                between obstacles. Avoid touching the obstacles or
+                the ground.
+            </p>
+
+            <hr>
+
+            <h3>Controls</h3>
+
+            <ul>
+                <li>Press SPACE to fly.</li>
+                <li>Click the game screen to fly.</li>
+                <li>Tap the screen on mobile.</li>
+                <li>Avoid the moving obstacles.</li>
+                <li>Pass through gaps to earn points.</li>
+            </ul>
+
+            <hr>
+
+            <h3>Game Rules</h3>
+
+            <ul>
+                <li>Each obstacle passed gives 1 point.</li>
+                <li>A collision ends the game.</li>
+                <li>Try to beat your best score.</li>
+            </ul>
+
+            <hr>
+
+            <h3>Best Score</h3>
+            <p class="best-score" id="bestScoreSide">0</p>
+
+            <p>Your highest score is saved automatically in your browser.</p>
+
+        </aside>
+
+    </div>
+
+    <a href="../games.html" class="back-link">← Back to All Games</a>
+
+</main>
+
+<footer>
+    © 2026 ARIFA GAME ZONE. All Rights Reserved.
+    Designed & Developed by Arifa.
+</footer>
+
+<script>
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const scoreText = document.getElementById("score");
+const bestScoreText = document.getElementById("bestScore");
+const bestScoreSide = document.getElementById("bestScoreSide");
+const statusText = document.getElementById("status");
+
+const startBtn = document.getElementById("startBtn");
+const restartBtn = document.getElementById("restartBtn");
+
+const WIDTH = canvas.width;
+const HEIGHT = canvas.height;
+
+let bird;
+let obstacles = [];
+
+let score = 0;
+let bestScore = Number(
+    localStorage.getItem("arifaBestFlappyScore") || 0
+);
+
+let gameRunning = false;
+let gameOver = false;
+let animationId = null;
+let frame = 0;
+
+const gravity = 0.38;
+const flapPower = -6.8;
+
+const obstacleWidth = 65;
+const obstacleGap = 155;
+const obstacleSpeed = 2.7;
+
+bestScoreText.textContent = bestScore;
+bestScoreSide.textContent = bestScore;
+
+function createBird() {
+    bird = {
+        x: 115,
+        y: HEIGHT / 2,
+        radius: 15,
+        velocity: 0
+    };
+}
+
+function resetGame() {
+    if (animationId) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+    }
+
+    createBird();
+
+    obstacles = [];
+    score = 0;
+    frame = 0;
+
+    gameRunning = false;
+    gameOver = false;
+
+    scoreText.textContent = "0";
+
+    statusText.textContent =
+        "Press Start Game to begin. Use Space, Click or Tap to fly.";
+
+    startBtn.textContent = "Start Game";
+
+    draw();
+}
+
+function startGame() {
+    if (gameRunning) return;
+
+    if (gameOver) {
+        resetGame();
+    }
+
+    gameRunning = true;
+    gameOver = false;
+
+    startBtn.textContent = "Playing...";
+
+    statusText.textContent =
+        "Keep flying! Avoid the obstacles.";
+
+    flap();
+
+    animationId = requestAnimationFrame(gameLoop);
+}
+
+function flap() {
+    if (!gameRunning) return;
+
+    bird.velocity = flapPower;
+}
+
+function createObstacle() {
+    const minTop = 45;
+    const maxTop = HEIGHT - obstacleGap - 45;
+
+    const topHeight =
+        Math.floor(Math.random() * (maxTop - minTop + 1)) + minTop;
+
+    obstacles.push({
+        x: WIDTH,
+        top: topHeight,
+        bottom: topHeight + obstacleGap,
+        passed: false
+    });
+}
+
+function drawBackground() {
+    const gradient = ctx.createLinearGradient(0, 0, 0, HEIGHT);
+
+    gradient.addColorStop(0, "#202A40");
+    gradient.addColorStop(1, "#111827");
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+    // Decorative stars
+    ctx.fillStyle = "rgba(255,255,255,0.65)";
+
+    for (let i = 0; i < 25; i++) {
+        const x = (i * 97 + 30) % WIDTH;
+        const y = (i * 53 + 25) % 300;
+
+        ctx.beginPath();
+        ctx.arc(x, y, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    // Ground
+    ctx.fillStyle = "#292232";
+    ctx.fillRect(0, HEIGHT - 18, WIDTH, 18);
+
+    ctx.fillStyle = "#E8BD72";
+    ctx.fillRect(0, HEIGHT - 18, WIDTH, 3);
+}
+
+function drawBird() {
+    ctx.save();
+
+    ctx.translate(bird.x, bird.y);
+
+    let angle = Math.min(
+        Math.max(bird.velocity * 0.06, -0.45),
+        0.65
+    );
+
+    ctx.rotate(angle);
+
+    // Body
+    ctx.fillStyle = "#E8BD72";
+
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 17, 13, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Wing
+    ctx.fillStyle = "#F7D69B";
+
+    ctx.beginPath();
+    ctx.ellipse(-5, 4, 8, 5, -0.3, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Eye
+    ctx.fillStyle = "#100D18";
+
+    ctx.beginPath();
+    ctx.arc(8, -5, 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Beak
+    ctx.fillStyle = "#D99045";
+
+    ctx.beginPath();
+    ctx.moveTo(15, 0);
+    ctx.lineTo(25, 4);
+    ctx.lineTo(15, 8);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.restore();
+}
+
+function drawObstacles() {
+    obstacles.forEach(obstacle => {
+        const gradient = ctx.createLinearGradient(
+            obstacle.x,
+            0,
+            obstacle.x + obstacleWidth,
+            0
+        );
+
+        gradient.addColorStop(0, "#B78C48");
+        gradient.addColorStop(0.5, "#E8BD72");
+        gradient.addColorStop(1, "#9C7136");
+
+        ctx.fillStyle = gradient;
+
+        // Top obstacle
+        ctx.fillRect(
+            obstacle.x,
+            0,
+            obstacleWidth,
+            obstacle.top
+        );
+
+        // Bottom obstacle
+        ctx.fillRect(
+            obstacle.x,
+            obstacle.bottom,
+            obstacleWidth,
+            HEIGHT - obstacle.bottom - 18
+        );
+
+        // Obstacle caps
+        ctx.fillStyle = "#F7D69B";
+
+        ctx.fillRect(
+            obstacle.x - 5,
+            obstacle.top - 12,
+            obstacleWidth + 10,
+            12
+        );
+
+        ctx.fillRect(
+            obstacle.x - 5,
+            obstacle.bottom,
+            obstacleWidth + 10,
+            12
+        );
+    });
+}
+
+function drawScore() {
+    ctx.fillStyle = "#F7F1E8";
+    ctx.font = "bold 35px DM Sans";
+    ctx.textAlign = "center";
+
+    ctx.fillText(score, WIDTH / 2, 55);
+}
+
+function draw() {
+    drawBackground();
+    drawObstacles();
+    drawBird();
+    drawScore();
+}
+
+function updateBird() {
+    bird.velocity += gravity;
+    bird.y += bird.velocity;
+
+    if (
+        bird.y - bird.radius < 0 ||
+        bird.y + bird.radius > HEIGHT - 18
+    ) {
+        endGame();
+    }
+}
+
+function updateObstacles() {
+    obstacles.forEach(obstacle => {
+        obstacle.x -= obstacleSpeed;
+
+        if (!obstacle.passed && obstacle.x + obstacleWidth < bird.x) {
+            obstacle.passed = true;
+
+            score++;
+
+            scoreText.textContent = score;
+        }
+    });
+
+    obstacles = obstacles.filter(
+        obstacle => obstacle.x + obstacleWidth > 0
+    );
+
+    if (frame % 100 === 0) {
+        createObstacle();
+    }
+}
+
+function checkCollision() {
+    const birdLeft = bird.x - bird.radius;
+    const birdRight = bird.x + bird.radius;
+    const birdTop = bird.y - bird.radius;
+    const birdBottom = bird.y + bird.radius;
+
+    for (const obstacle of obstacles) {
+        const horizontalCollision =
+            birdRight > obstacle.x &&
+            birdLeft < obstacle.x + obstacleWidth;
+
+        const verticalCollision =
+            birdTop < obstacle.top ||
+            birdBottom > obstacle.bottom;
+
+        if (horizontalCollision && verticalCollision) {
+            endGame();
+            return;
+        }
+    }
+}
+
+function gameLoop() {
+    if (!gameRunning) return;
+
+    frame++;
+
+    updateBird();
+
+    if (!gameRunning) return;
+
+    updateObstacles();
+
+    checkCollision();
+
+    draw();
+
+    if (gameRunning) {
+        animationId = requestAnimationFrame(gameLoop);
+    }
+}
+
+function endGame() {
+    if (!gameRunning) return;
+
+    gameRunning = false;
+    gameOver = true;
+
+    if (animationId) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+    }
+
+    startBtn.textContent = "Play Again";
+
+    statusText.textContent =
+        `Game Over! Your Score: ${score}. Press Play Again to try again.`;
+
+    saveScore();
+
+    draw();
+
+    ctx.fillStyle = "rgba(8, 7, 12, 0.75)";
+    ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+    ctx.textAlign = "center";
+
+    ctx.fillStyle = "#E8BD72";
+    ctx.font = "bold 38px Playfair Display";
+    ctx.fillText("GAME OVER", WIDTH / 2, HEIGHT / 2 - 15);
+
+    ctx.fillStyle = "#F7F1E8";
+    ctx.font = "bold 22px DM Sans";
+    ctx.fillText(
+        "Score: " + score,
+        WIDTH / 2,
+        HEIGHT / 2 + 30
+    );
+}
+
+function saveScore() {
+    if (score > bestScore) {
+        bestScore = score;
+
+        localStorage.setItem(
+            "arifaBestFlappyScore",
+            bestScore
+        );
+
+        bestScoreText.textContent = bestScore;
+        bestScoreSide.textContent = bestScore;
+    }
+
+    if (score > 0) {
+        try {
+            const profile = JSON.parse(
+                localStorage.getItem("arifaPlayerProfile") || "{}"
+            );
+
+            const playerName = profile.name || "Guest Player";
+
+            const gameScores = JSON.parse(
+                localStorage.getItem("arifaGameScores") || "[]"
+            );
+
+            gameScores.push({
+                player: playerName,
+                game: "Flying Challenge",
+                score: score
+            });
+
+            localStorage.setItem(
+                "arifaGameScores",
+                JSON.stringify(gameScores)
+            );
+
+        } catch (error) {
+            console.log("Unable to save leaderboard score.", error);
+        }
+    }
+}
+
+function handleInput() {
+    if (!gameRunning) {
+        if (gameOver) {
+            startGame();
+        }
+        return;
+    }
+
+    flap();
+}
+
+startBtn.addEventListener("click", () => {
+    if (gameOver) {
+        resetGame();
+    }
+
+    startGame();
+});
+
+restartBtn.addEventListener("click", resetGame);
+
+canvas.addEventListener("click", () => {
+    if (gameOver) return;
+
+    if (!gameRunning) {
+        startGame();
+    } else {
+        flap();
+    }
+});
+
+canvas.addEventListener("touchstart", event => {
+    event.preventDefault();
+
+    if (gameOver) return;
+
+    if (!gameRunning) {
+        startGame();
+    } else {
+        flap();
+    }
+}, { passive: false });
+
+document.addEventListener("keydown", event => {
+    if (
+        event.code === "Space" &&
+        !event.repeat
+    ) {
+        event.preventDefault();
+
+        if (gameOver) return;
+
+        if (!gameRunning) {
+            startGame();
+        } else {
+            flap();
+        }
+    }
+});
+
+createBird();
+draw();
+</script>
+<script src="../js/storage.js"></script>
+<script src="../js/script.js"></script>
+</body>
+</html>

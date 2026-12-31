@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact Us | ARIFA GAME ZONE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #100D18;
+    color: #F7F1E8;
+}
+
+/* NAVBAR */
+
+header {
+    background: #08070C;
+    padding: 20px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(232,189,114,0.2);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    color: #E8BD72;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #F7F1E8;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #E8BD72;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 70px 8%;
+
+    background:
+        linear-gradient(rgba(16,13,24,0.72), rgba(16,13,24,0.95)),
+        url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1800&q=85');
+
+    background-position: center;
+    background-size: cover;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-tag {
+    display: inline-block;
+    color: #E8BD72;
+    border: 1px solid rgba(232,189,114,0.5);
+    padding: 9px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #E8BD72;
+}
+
+.hero p {
+    color: #D0C8BD;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* MAIN SECTION */
+
+.section {
+    padding: 75px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading small {
+    color: #E8BD72;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: #BFB6AA;
+    line-height: 1.8;
+}
+
+/* CONTACT LAYOUT */
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 30px;
+    align-items: stretch;
+}
+
+/* CONTACT INFORMATION */
+
+.contact-info {
+    background: #1C1725;
+    border: 1px solid rgba(232,189,114,0.2);
+    border-radius: 14px;
+    padding: 35px;
+}
+
+.contact-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.contact-info > p {
+    color: #BFB6AA;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.info-icon {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    background: rgba(232,189,114,0.12);
+    border: 1px solid rgba(232,189,114,0.25);
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.info-item h3 {
+    color: #E8BD72;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.info-item p {
+    color: #BFB6AA;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.social-link {
+    display: inline-block;
+    color: #E8BD72;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.social-link:hover {
+    color: #F7F1E8;
+}
+
+/* CONTACT FORM */
+
+.contact-form {
+    background: #1C1725;
+    border: 1px solid rgba(232,189,114,0.2);
+    border-radius: 14px;
+    padding: 35px;
+}
+
+.contact-form h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.contact-form > p {
+    color: #BFB6AA;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #E8BD72;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    background: #100D18;
+    border: 1px solid rgba(232,189,114,0.25);
+    border-radius: 6px;
+    padding: 14px;
+    color: #F7F1E8;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #E8BD72;
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+.form-group select option {
+    background: #1C1725;
+}
+
+.form-group textarea {
+    min-height: 135px;
+    resize: vertical;
+}
+
+.submit-btn {
+    width: 100%;
+    background: #E8BD72;
+    color: #100D18;
+    border: none;
+    padding: 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: #F7F1E8;
+    transform: translateY(-2px);
+}
+
+/* FORM MESSAGE */
+
+.form-message {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(232,189,114,0.1);
+    border: 1px solid rgba(232,189,114,0.3);
+    color: #E8BD72;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* FAQ SECTION */
+
+.faq-section {
+    background: #1C1725;
+    padding: 70px 8%;
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 40px;
+}
+
+.faq-card {
+    background: #100D18;
+    border: 1px solid rgba(232,189,114,0.2);
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.faq-card h3 {
+    color: #E8BD72;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.faq-card p {
+    color: #BFB6AA;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* CTA */
+
+.cta {
+    padding: 70px 8%;
+    text-align: center;
+}
+
+.cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.cta h2 span {
+    color: #E8BD72;
+}
+
+.cta p {
+    color: #BFB6AA;
+    line-height: 1.8;
+}
+
+.gold-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 28px;
+    background: #E8BD72;
+    color: #100D18;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 800;
+    transition: 0.3s;
+}
+
+.gold-btn:hover {
+    background: #F7F1E8;
+    transform: translateY(-3px);
+}
+
+/* FOOTER */
+
+footer {
+    background: #08070C;
+    padding: 30px 8%;
+    text-align: center;
+    border-top: 1px solid rgba(232,189,114,0.2);
+}
+
+footer p {
+    color: #BFB6AA;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+footer span {
+    color: #E8BD72;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(max-width: 600px) {
+
+    header {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .nav-links {
+        gap: 12px 17px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .section {
+        padding: 50px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    .contact-info,
+    .contact-form {
+        padding: 24px 18px;
+    }
+
+    .faq-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cta h2 {
+        font-size: 28px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            ARIFA GAME ZONE
+        </a>
+
+        <div class="nav-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="about.html">About</a>
+
+            <a href="games.html">Games</a>
+
+            <a href="categories.html">Categories</a>
+
+            <a href="leaderboard.html">Leaderboard</a>
+
+            <a href="favourites.html">Favourites</a>
+
+            <a href="profile.html">Profile</a>
+
+            <a href="contact.html" class="active">Contact</a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">
+            WE WOULD LOVE TO HEAR FROM YOU
+        </span>
+
+        <h1>Contact <span>Us</span></h1>
+
+        <p>
+            Have a question, suggestion or feedback?
+            Get in touch with ARIFA GAME ZONE.
+            Your ideas help make our gaming platform better.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT SECTION -->
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <small>GET IN TOUCH</small>
+
+        <h2>Let's Connect</h2>
+
+        <p>
+            Share your thoughts and suggestions with us.
+            We appreciate your feedback.
+        </p>
+
+    </div>
+
+
+    <div class="contact-container">
+
+
+        <!-- CONTACT INFORMATION -->
+
+        <div class="contact-info">
+
+            <h2>Contact Information</h2>
+
+            <p>
+                ARIFA GAME ZONE is a browser-based gaming
+                platform created to provide enjoyable and
+                accessible gaming experiences.
+            </p>
+
+
+            <div class="info-item">
+
+                <div class="info-icon">🎮</div>
+
+                <div>
+
+                    <h3>Platform</h3>
+
+                    <p>
+                        ARIFA GAME ZONE
+                        <br>
+                        Online Gaming Website
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <div class="info-icon">👩‍💻</div>
+
+                <div>
+
+                    <h3>Website Developer</h3>
+
+                    <p>
+                        Designed and developed by Arifa.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <div class="info-icon">💻</div>
+
+                <div>
+
+                    <h3>Technology</h3>
+
+                    <p>
+                        HTML, CSS, JavaScript,
+                        HTML5 Canvas and Local Storage.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <div class="info-icon">🌐</div>
+
+                <div>
+
+                    <h3>GitHub Profile</h3>
+
+                    <p>
+                        Explore the developer's projects
+                        and coding work.
+                    </p>
+
+                    <a
+                        href="https://github.com/AngadiArifa"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="social-link">
+
+                        Visit GitHub Profile →
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONTACT FORM -->
+
+        <div class="contact-form">
+
+            <h2>Send Us a Message</h2>
+
+            <p>
+                Fill in the details below to share your
+                feedback or suggestions.
+            </p>
+
+
+            <form id="contactForm">
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Your Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                        maxlength="60"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Your Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="subject">
+                        Subject
+                    </label>
+
+                    <select id="subject" required>
+
+                        <option value="">
+                            Select a subject
+                        </option>
+
+                        <option value="General Enquiry">
+                            General Enquiry
+                        </option>
+
+                        <option value="Game Feedback">
+                            Game Feedback
+                        </option>
+
+                        <option value="Suggestion">
+                            Suggestion
+                        </option>
+
+                        <option value="Technical Issue">
+                            Technical Issue
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="message">
+                        Your Message
+                    </label>
+
+                    <textarea
+                        id="message"
+                        placeholder="Write your message here..."
+                        maxlength="1000"
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <button type="submit" class="submit-btn">
+                    Submit Message →
+                </button>
+
+
+                <div class="form-message" id="formMessage">
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FAQ SECTION -->
+
+<section class="faq-section">
+
+    <div class="section-heading">
+
+        <small>HELP CENTER</small>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <p>
+            Some useful information about our gaming platform.
+        </p>
+
+    </div>
+
+
+    <div class="faq-grid">
+
+
+        <div class="faq-card">
+
+            <h3>What is ARIFA GAME ZONE?</h3>
+
+            <p>
+                ARIFA GAME ZONE is a browser-based gaming
+                website where users can explore and play
+                different types of games.
+            </p>
+
+        </div>
+
+
+        <div class="faq-card">
+
+            <h3>Do I need to download games?</h3>
+
+            <p>
+                No. The games are designed to run directly
+                in a supported web browser.
+            </p>
+
+        </div>
+
+
+        <div class="faq-card">
+
+            <h3>Can I save my favourite games?</h3>
+
+            <p>
+                Yes. You can use the favourites feature
+                to save games in your browser.
+            </p>
+
+        </div>
+
+
+        <div class="faq-card">
+
+            <h3>Will my scores be saved?</h3>
+
+            <p>
+                Supported games can save your personal
+                high scores using browser Local Storage.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- CTA SECTION -->
+
+<section class="cta">
+
+    <h2>Ready to Explore <span>More Games?</span></h2>
+
+    <p>
+        Discover new challenges and enjoy your gaming journey
+        with ARIFA GAME ZONE.
+    </p>
+
+    <a href="games.html" class="gold-btn">
+        Explore Games →
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+
+        © 2026 <span>ARIFA GAME ZONE.</span>
+        All Rights Reserved.
+
+        <br>
+
+        Designed & Developed by <span>Arifa.</span>
+
+    </p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const contactForm =
+    document.getElementById("contactForm");
+
+const formMessage =
+    document.getElementById("formMessage");
+
+
+contactForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("name").value.trim();
+
+    const email =
+        document.getElementById("email").value.trim();
+
+    const subject =
+        document.getElementById("subject").value;
+
+    const message =
+        document.getElementById("message").value.trim();
+
+
+    if (!name || !email || !subject || !message) {
+
+        formMessage.style.display = "block";
+
+        formMessage.textContent =
+            "Please complete all fields before submitting.";
+
+        return;
+
+    }
+
+
+    /*
+       Frontend demonstration only.
+       This does not send an actual email or store a message
+       on a server.
+    */
+
+    formMessage.style.display = "block";
+
+    formMessage.textContent =
+        "Thank you, " + name +
+        "! Your form has been validated successfully. " +
+        "This is a demo form; your message has not been sent.";
+
+    contactForm.reset();
+
+});
+
+</script>
+<script src="js/storage.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

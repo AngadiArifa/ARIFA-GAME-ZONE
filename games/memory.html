@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Memory Cards | ARIFA GAME ZONE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+:root {
+    --bg: #100D18;
+    --card: #1C1725;
+    --gold: #E8BD72;
+    --cream: #F7F1E8;
+    --text: #BFB6AA;
+    --green: #75D69A;
+    --border: rgba(232,189,114,0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--cream);
+    min-height: 100vh;
+}
+
+header {
+    background: #09070E;
+    padding: 19px 7%;
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 25px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold);
+}
+
+.page-heading {
+    text-align: center;
+    padding: 45px 20px 25px;
+}
+
+.page-heading .tag {
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.page-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 45px);
+    margin: 12px 0;
+}
+
+.page-heading p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.game-container {
+    max-width: 850px;
+    width: 92%;
+    margin: 10px auto 60px;
+    padding: 25px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.score-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.score-box {
+    background: #100D18;
+    padding: 15px 8px;
+    text-align: center;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.score-box span {
+    display: block;
+    color: var(--text);
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.score-box strong {
+    font-size: 23px;
+    color: var(--gold);
+}
+
+.game-options {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.game-options label {
+    color: var(--text);
+    font-size: 13px;
+}
+
+.game-options select {
+    padding: 10px 14px;
+    background: #100D18;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--gold);
+    outline: none;
+    font-family: inherit;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+    max-width: 590px;
+    margin: auto;
+}
+
+.memory-card {
+    aspect-ratio: 1 / 1;
+    background: #100D18;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(25px, 5vw, 43px);
+    transition: 0.25s;
+    user-select: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.memory-card:hover:not(.matched):not(.flipped) {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.memory-card .symbol {
+    display: none;
+}
+
+.memory-card::before {
+    content: "?";
+    color: var(--gold);
+    font-size: 35px;
+    font-weight: 800;
+}
+
+.memory-card.flipped,
+.memory-card.matched {
+    background: #30263A;
+    border: 2px solid var(--gold);
+    transform: rotateY(0deg);
+}
+
+.memory-card.flipped::before,
+.memory-card.matched::before {
+    display: none;
+}
+
+.memory-card.flipped .symbol,
+.memory-card.matched .symbol {
+    display: block;
+}
+
+.memory-card.matched {
+    background: rgba(117,214,154,0.12);
+    border-color: var(--green);
+    cursor: default;
+}
+
+.status {
+    text-align: center;
+    margin: 22px 0;
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 20px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 7px;
+    background: var(--gold);
+    color: #171018;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #F7D69B;
+    transform: translateY(-2px);
+}
+
+.btn.secondary {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+}
+
+.btn.secondary:hover {
+    background: rgba(232,189,114,0.12);
+}
+
+.instructions {
+    margin-top: 25px;
+    padding: 18px;
+    background: #100D18;
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.instructions h3 {
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    background: #09070E;
+    color: var(--text);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 17px 5%;
+    }
+
+    .navbar {
+        justify-content: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .game-container {
+        padding: 15px;
+    }
+
+    .score-board {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cards-grid {
+        gap: 8px;
+    }
+
+    .memory-card {
+        border-radius: 8px;
+    }
+
+    .page-heading {
+        padding-top: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="../index.html" class="logo">ARIFA GAME ZONE</a>
+
+        <div class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="../about.html">About</a>
+            <a href="../games.html" class="active">Games</a>
+            <a href="../categories.html">Categories</a>
+            <a href="../leaderboard.html">Leaderboard</a>
+            <a href="../contact.html">Contact</a>
+        </div>
+    </nav>
+</header>
+
+<section class="page-heading">
+    <div class="tag">BRAIN CHALLENGE GAME</div>
+    <h1>Memory Cards</h1>
+    <p>Test your memory and find all matching pairs!</p>
+</section>
+
+<main class="game-container">
+
+    <div class="score-board">
+
+        <div class="score-box">
+            <span>MATCHED PAIRS</span>
+            <strong id="matched">0 / 8</strong>
+        </div>
+
+        <div class="score-box">
+            <span>MOVES</span>
+            <strong id="moves">0</strong>
+        </div>
+
+        <div class="score-box">
+            <span>TIME</span>
+            <strong id="timer">00:00</strong>
+        </div>
+
+        <div class="score-box">
+            <span>BEST SCORE</span>
+            <strong id="bestScore">0</strong>
+        </div>
+
+    </div>
+
+    <div class="game-options">
+
+        <label for="difficulty">Choose Difficulty:</label>
+
+        <select id="difficulty">
+            <option value="easy">Easy - 6 Pairs</option>
+            <option value="medium" selected>Medium - 8 Pairs</option>
+            <option value="hard">Hard - 10 Pairs</option>
+        </select>
+
+    </div>
+
+    <div class="cards-grid" id="cardsGrid"></div>
+
+    <div class="status" id="status">
+        Press Start Game to begin!
+    </div>
+
+    <div class="controls">
+
+        <button class="btn" id="startBtn">
+            Start Game
+        </button>
+
+        <button class="btn secondary" id="pauseBtn">
+            Pause
+        </button>
+
+        <button class="btn secondary" id="restartBtn">
+            Restart
+        </button>
+
+    </div>
+
+    <div class="instructions">
+
+        <h3>How to Play</h3>
+
+        <p>🃏 Click on any card to reveal its symbol.</p>
+
+        <p>🧠 Remember the symbols and their positions.</p>
+
+        <p>🎯 Find two cards with the same symbol.</p>
+
+        <p>🏆 Match all pairs to complete the game.</p>
+
+        <p>⭐ Complete the game in fewer moves for a better score.</p>
+
+        <p>⏸️ Use Pause to take a break.</p>
+
+    </div>
+
+</main>
+
+<footer>
+    © 2026 ARIFA GAME ZONE. All Rights Reserved.
+    Designed & Developed by Arifa.
+</footer>
+
+<script>
+
+const cardsGrid = document.getElementById("cardsGrid");
+
+const matchedElement = document.getElementById("matched");
+const movesElement = document.getElementById("moves");
+const timerElement = document.getElementById("timer");
+const bestElement = document.getElementById("bestScore");
+const statusElement = document.getElementById("status");
+
+const startBtn = document.getElementById("startBtn");
+const pauseBtn = document.getElementById("pauseBtn");
+const restartBtn = document.getElementById("restartBtn");
+const difficultySelect = document.getElementById("difficulty");
+
+
+// Symbols for cards
+
+const symbols = [
+    "🍎",
+    "🍋",
+    "🍇",
+    "🍒",
+    "🍉",
+    "🍓",
+    "🍍",
+    "🥝",
+    "🍊",
+    "🥥"
+];
+
+
+// Game variables
+
+let cards = [];
+
+let firstCard = null;
+let secondCard = null;
+
+let moves = 0;
+let matchedPairs = 0;
+let totalPairs = 8;
+
+let seconds = 0;
+
+let timerInterval = null;
+let hideTimeout = null;
+
+let gameStarted = false;
+let gameOver = false;
+let paused = false;
+let checkingCards = false;
+
+let bestScore = 0;
+
+try {
+
+    bestScore = Number(
+        localStorage.getItem("arifaBestMemoryScore")
+    ) || 0;
+
+} catch (error) {
+
+    bestScore = 0;
+
+}
+
+bestElement.textContent = bestScore;
+
+
+// Shuffle cards
+
+function shuffle(array) {
+
+    for (let i = array.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [array[i], array[j]] = [array[j], array[i]];
+
+    }
+
+    return array;
+
+}
+
+
+// Create card deck
+
+function createDeck() {
+
+    totalPairs = Number(difficultySelect.value === "easy"
+        ? 6
+        : difficultySelect.value === "hard"
+        ? 10
+        : 8
+    );
+
+    const selectedSymbols = symbols.slice(0, totalPairs);
+
+    cards = shuffle([
+        ...selectedSymbols,
+        ...selectedSymbols
+    ]);
+
+}
+
+
+// Display cards
+
+function renderCards() {
+
+    cardsGrid.innerHTML = "";
+
+    cards.forEach((symbol, index) => {
+
+        const card = document.createElement("button");
+
+        card.type = "button";
+
+        card.className = "memory-card";
+
+        card.dataset.index = index;
+
+        card.setAttribute("aria-label", "Hidden memory card");
+
+        const symbolElement = document.createElement("span");
+
+        symbolElement.className = "symbol";
+
+        symbolElement.textContent = symbol;
+
+        card.appendChild(symbolElement);
+
+        card.addEventListener("click", function() {
+
+            flipCard(index, card);
+
+        });
+
+        cardsGrid.appendChild(card);
+
+    });
+
+}
+
+
+// Update scoreboard
+
+function updateScoreboard() {
+
+    matchedElement.textContent =
+        matchedPairs + " / " + totalPairs;
+
+    movesElement.textContent = moves;
+
+    timerElement.textContent = formatTime(seconds);
+
+}
+
+
+// Format timer
+
+function formatTime(time) {
+
+    const minutes = Math.floor(time / 60);
+
+    const remainingSeconds = time % 60;
+
+    return String(minutes).padStart(2, "0") +
+        ":" +
+        String(remainingSeconds).padStart(2, "0");
+
+}
+
+
+// Start timer
+
+function startTimer() {
+
+    clearInterval(timerInterval);
+
+    timerInterval = setInterval(function() {
+
+        if (!gameStarted || paused || gameOver) return;
+
+        seconds++;
+
+        timerElement.textContent = formatTime(seconds);
+
+    }, 1000);
+
+}
+
+
+// Flip card
+
+function flipCard(index, cardElement) {
+
+    if (!gameStarted || paused || gameOver || checkingCards) {
+        return;
+    }
+
+    if (
+        cardElement.classList.contains("flipped") ||
+        cardElement.classList.contains("matched")
+    ) {
+        return;
+    }
+
+    cardElement.classList.add("flipped");
+
+    cardElement.setAttribute(
+        "aria-label",
+        "Revealed card: " + cards[index]
+    );
+
+    if (firstCard === null) {
+
+        firstCard = {
+            index: index,
+            element: cardElement,
+            symbol: cards[index]
+        };
+
+        return;
+
+    }
+
+    secondCard = {
+        index: index,
+        element: cardElement,
+        symbol: cards[index]
+    };
+
+    moves++;
+
+    updateScoreboard();
+
+    checkingCards = true;
+
+    if (firstCard.symbol === secondCard.symbol) {
+
+        firstCard.element.classList.add("matched");
+
+        secondCard.element.classList.add("matched");
+
+        matchedPairs++;
+
+        statusElement.textContent = "Excellent! You found a matching pair.";
+
+        firstCard = null;
+
+        secondCard = null;
+
+        checkingCards = false;
+
+        updateScoreboard();
+
+        if (matchedPairs === totalPairs) {
+
+            winGame();
+
+        }
+
+    } else {
+
+        statusElement.textContent = "Not a match! Try again.";
+
+        hideTimeout = setTimeout(function() {
+
+            firstCard.element.classList.remove("flipped");
+
+            secondCard.element.classList.remove("flipped");
+
+            firstCard.element.setAttribute(
+                "aria-label",
+                "Hidden memory card"
+            );
+
+            secondCard.element.setAttribute(
+                "aria-label",
+                "Hidden memory card"
+            );
+
+            firstCard = null;
+
+            secondCard = null;
+
+            checkingCards = false;
+
+        }, 900);
+
+    }
+
+}
+
+
+// Calculate final score
+
+function calculateScore() {
+
+    const movePenalty = Math.max(0, moves - totalPairs) * 5;
+
+    const timePenalty = seconds;
+
+    return Math.max(
+        10,
+        totalPairs * 100 - movePenalty - timePenalty
+    );
+
+}
+
+
+// Save leaderboard
+
+function saveLeaderboardScore(finalScore) {
+
+    try {
+
+        let scores = JSON.parse(
+            localStorage.getItem("arifaGameScores") || "[]"
+        );
+
+        if (!Array.isArray(scores)) {
+            scores = [];
+        }
+
+        const profile = JSON.parse(
+            localStorage.getItem("arifaPlayerProfile") || "{}"
+        );
+
+        scores.push({
+
+            player: profile.name || "Guest Player",
+
+            game: "Memory Cards",
+
+            score: finalScore
+
+        });
+
+        localStorage.setItem(
+            "arifaGameScores",
+            JSON.stringify(scores)
+        );
+
+    } catch (error) {
+
+        console.log("Could not save leaderboard score.");
+
+    }
+
+}
+
+
+// Win game
+
+function winGame() {
+
+    gameStarted = false;
+
+    gameOver = true;
+
+    paused = false;
+
+    clearInterval(timerInterval);
+
+    clearTimeout(hideTimeout);
+
+    const finalScore = calculateScore();
+
+    if (finalScore > bestScore) {
+
+        bestScore = finalScore;
+
+        bestElement.textContent = bestScore;
+
+        try {
+
+            localStorage.setItem(
+                "arifaBestMemoryScore",
+                bestScore
+            );
+
+        } catch (error) {
+
+            console.log("Could not save best score.");
+
+        }
+
+    }
+
+    saveLeaderboardScore(finalScore);
+
+    statusElement.textContent =
+        "Congratulations! You matched all pairs. Final score: " +
+        finalScore;
+
+    startBtn.textContent = "Play Again";
+
+}
+
+
+// Start game
+
+function startGame() {
+
+    if (gameStarted) return;
+
+    if (gameOver) {
+
+        resetGame();
+
+    }
+
+    gameStarted = true;
+
+    paused = false;
+
+    startBtn.textContent = "Resume";
+
+    pauseBtn.textContent = "Pause";
+
+    statusElement.textContent = "Find all matching pairs!";
+
+    startTimer();
+
+}
+
+
+// Pause game
+
+function pauseGame() {
+
+    if (!gameStarted) return;
+
+    paused = true;
+
+    gameStarted = false;
+
+    clearInterval(timerInterval);
+
+    startBtn.textContent = "Resume";
+
+    statusElement.textContent = "Game paused.";
+
+    if (hideTimeout) {
+
+        clearTimeout(hideTimeout);
+
+        hideTimeout = null;
+
+        if (firstCard && secondCard) {
+
+            firstCard.element.classList.remove("flipped");
+
+            secondCard.element.classList.remove("flipped");
+
+            firstCard = null;
+
+            secondCard = null;
+
+            checkingCards = false;
+
+        }
+
+    }
+
+}
+
+
+// Reset game
+
+function resetGame() {
+
+    clearInterval(timerInterval);
+
+    clearTimeout(hideTimeout);
+
+    gameStarted = false;
+
+    gameOver = false;
+
+    paused = false;
+
+    checkingCards = false;
+
+    firstCard = null;
+
+    secondCard = null;
+
+    moves = 0;
+
+    matchedPairs = 0;
+
+    seconds = 0;
+
+    createDeck();
+
+    renderCards();
+
+    updateScoreboard();
+
+    startBtn.textContent = "Start Game";
+
+    pauseBtn.textContent = "Pause";
+
+    statusElement.textContent = "Press Start Game to begin!";
+
+}
+
+
+// Difficulty change
+
+difficultySelect.addEventListener("change", function() {
+
+    resetGame();
+
+});
+
+
+// Buttons
+
+startBtn.addEventListener("click", startGame);
+
+pauseBtn.addEventListener("click", pauseGame);
+
+restartBtn.addEventListener("click", resetGame);
+
+
+// Initial screen
+
+resetGame();
+
+</script>
+<script src="../js/storage.js"></script>
+<script src="../js/script.js"></script>
+</body>
+</html>

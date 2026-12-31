@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2048 Puzzle | ARIFA GAME ZONE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #100D18;
+    color: #F7F1E8;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    background: #08070C;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-bottom: 1px solid #302638;
+}
+
+.logo {
+    color: #E8BD72;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #E8BD72;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 55px 20px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.tag {
+    color: #E8BD72;
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    margin: 12px 0;
+}
+
+.heading p {
+    color: #BFB6AA;
+    line-height: 1.7;
+}
+
+.game-layout {
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    gap: 25px;
+    align-items: start;
+}
+
+.game-card,
+.info-card {
+    background: #1C1725;
+    border: 1px solid #352B40;
+    border-radius: 18px;
+    padding: 28px;
+}
+
+.top-controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.score-box {
+    background: #100D18;
+    border: 1px solid #403449;
+    border-radius: 10px;
+    padding: 12px 20px;
+    text-align: center;
+    min-width: 115px;
+}
+
+.score-box strong {
+    display: block;
+    color: #E8BD72;
+    font-size: 25px;
+}
+
+.score-box span {
+    color: #BFB6AA;
+    font-size: 11px;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 11px 17px;
+    border-radius: 8px;
+    border: none;
+    background: #E8BD72;
+    color: #100D18;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #F7D69B;
+    transform: translateY(-2px);
+}
+
+.btn.secondary {
+    background: transparent;
+    border: 1px solid #E8BD72;
+    color: #E8BD72;
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.status {
+    text-align: center;
+    color: #E8BD72;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 17px;
+    min-height: 22px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    max-width: 440px;
+    margin: auto;
+    padding: 12px;
+    background: #100D18;
+    border: 1px solid #51415D;
+    border-radius: 14px;
+}
+
+.tile {
+    aspect-ratio: 1;
+    border-radius: 9px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(20px, 4vw, 32px);
+    font-weight: 800;
+    background: #292232;
+    color: #F7F1E8;
+    transition: background 0.15s;
+}
+
+.tile[data-value="2"] {
+    background: #E8D9B9;
+    color: #100D18;
+}
+
+.tile[data-value="4"] {
+    background: #D8B985;
+    color: #100D18;
+}
+
+.tile[data-value="8"] {
+    background: #D49A55;
+    color: #100D18;
+}
+
+.tile[data-value="16"] {
+    background: #C77C42;
+    color: white;
+}
+
+.tile[data-value="32"] {
+    background: #B85D39;
+    color: white;
+}
+
+.tile[data-value="64"] {
+    background: #A94332;
+    color: white;
+}
+
+.tile[data-value="128"] {
+    background: #E8BD72;
+    color: #100D18;
+    font-size: 26px;
+}
+
+.tile[data-value="256"] {
+    background: #E2AC59;
+    color: #100D18;
+    font-size: 26px;
+}
+
+.tile[data-value="512"] {
+    background: #D99A42;
+    color: #100D18;
+    font-size: 26px;
+}
+
+.tile[data-value="1024"] {
+    background: #B78C48;
+    color: white;
+    font-size: 21px;
+}
+
+.tile[data-value="2048"] {
+    background: #F7D69B;
+    color: #100D18;
+    font-size: 21px;
+}
+
+.tile.empty {
+    background: #292232;
+}
+
+.game-message {
+    text-align: center;
+    color: #BFB6AA;
+    margin-top: 20px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.info-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.info-card h3 {
+    color: #E8BD72;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.info-card p {
+    color: #BFB6AA;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.info-card ul {
+    padding-left: 20px;
+    color: #BFB6AA;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.info-card hr {
+    border: 0;
+    border-top: 1px solid #403449;
+    margin: 22px 0;
+}
+
+.best-score {
+    color: #E8BD72 !important;
+    font-size: 25px !important;
+    font-weight: 800;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 30px;
+    color: #E8BD72;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+footer {
+    background: #08070C;
+    border-top: 1px solid #302638;
+    text-align: center;
+    padding: 25px 15px;
+    color: #BFB6AA;
+    font-size: 13px;
+}
+
+@media(max-width: 800px) {
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+}
+
+@media(max-width: 500px) {
+    h1 {
+        font-size: 34px;
+    }
+
+    .game-card,
+    .info-card {
+        padding: 15px;
+    }
+
+    .board {
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .top-controls {
+        justify-content: center;
+    }
+
+    nav {
+        gap: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="../index.html" class="logo">ARIFA GAME ZONE</a>
+
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../games.html" class="active">Games</a>
+        <a href="../categories.html">Categories</a>
+        <a href="../leaderboard.html">Leaderboard</a>
+        <a href="../contact.html">Contact</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <div class="heading">
+        <span class="tag">BRAIN & NUMBER CHALLENGE</span>
+        <h1>2048 Puzzle</h1>
+        <p>Combine matching numbers and reach the magical 2048 tile!</p>
+    </div>
+
+    <div class="game-layout">
+
+        <section class="game-card">
+
+            <div class="top-controls">
+
+                <div class="score-box">
+                    <strong id="score">0</strong>
+                    <span>YOUR SCORE</span>
+                </div>
+
+                <div class="score-box">
+                    <strong id="bestScore">0</strong>
+                    <span>BEST SCORE</span>
+                </div>
+
+            </div>
+
+            <div class="buttons">
+                <button class="btn" id="newGameBtn">New Game</button>
+                <button class="btn secondary" id="undoBtn" disabled>Undo</button>
+                <button class="btn secondary" id="restartBtn">Restart</button>
+            </div>
+
+            <p class="status" id="status">
+                Use arrow keys or swipe to move tiles.
+            </p>
+
+            <div class="board" id="board"></div>
+
+            <p class="game-message">
+                Use your keyboard arrow keys or swipe on your mobile screen.
+                Merge identical numbers to increase your score.
+            </p>
+
+        </section>
+
+        <aside class="info-card">
+
+            <h2>How to Play</h2>
+
+            <p>
+                2048 is a number puzzle game. Combine tiles with the
+                same number to create bigger numbers.
+            </p>
+
+            <hr>
+
+            <h3>Game Rules</h3>
+
+            <ul>
+                <li>Use arrow keys to move tiles.</li>
+                <li>Swipe on mobile to move tiles.</li>
+                <li>Same numbers combine together.</li>
+                <li>Every successful move adds a new tile.</li>
+                <li>Reach 2048 to win.</li>
+                <li>The game ends when no moves remain.</li>
+            </ul>
+
+            <hr>
+
+            <h3>Best Score</h3>
+            <p class="best-score" id="bestScoreSide">0</p>
+
+            <p>Your best score is saved automatically in your browser.</p>
+
+            <hr>
+
+            <h3>Useful Tip</h3>
+
+            <p>
+                Try keeping your largest tile in one corner.
+                Plan your moves carefully to create bigger numbers!
+            </p>
+
+        </aside>
+
+    </div>
+
+    <a href="../games.html" class="back-link">← Back to All Games</a>
+
+</main>
+
+<footer>
+    © 2026 ARIFA GAME ZONE. All Rights Reserved.
+    Designed & Developed by Arifa.
+</footer>
+
+<script>
+const boardElement = document.getElementById("board");
+const scoreText = document.getElementById("score");
+const bestScoreText = document.getElementById("bestScore");
+const bestScoreSide = document.getElementById("bestScoreSide");
+const statusText = document.getElementById("status");
+
+const undoBtn = document.getElementById("undoBtn");
+
+const SIZE = 4;
+const TARGET = 2048;
+
+let board = [];
+let score = 0;
+let bestScore = Number(
+    localStorage.getItem("arifaBest2048Score") || 0
+);
+
+let previousState = null;
+let gameOver = false;
+let won = false;
+let continueAfterWin = false;
+let sessionSaved = false;
+
+let touchStartX = 0;
+let touchStartY = 0;
+
+bestScoreText.textContent = bestScore;
+bestScoreSide.textContent = bestScore;
+
+function createEmptyBoard() {
+    return Array.from(
+        { length: SIZE },
+        () => Array(SIZE).fill(0)
+    );
+}
+
+function copyBoard(source) {
+    return source.map(row => [...row]);
+}
+
+function startNewGame() {
+    board = createEmptyBoard();
+
+    score = 0;
+    gameOver = false;
+    won = false;
+    continueAfterWin = false;
+    sessionSaved = false;
+    previousState = null;
+
+    addRandomTile();
+    addRandomTile();
+
+    statusText.textContent =
+        "Use arrow keys or swipe to move tiles.";
+
+    updateUI();
+}
+
+function addRandomTile() {
+    const emptyCells = [];
+
+    for (let row = 0; row < SIZE; row++) {
+        for (let col = 0; col < SIZE; col++) {
+            if (board[row][col] === 0) {
+                emptyCells.push({ row, col });
+            }
+        }
+    }
+
+    if (emptyCells.length === 0) return;
+
+    const randomCell = emptyCells[
+        Math.floor(Math.random() * emptyCells.length)
+    ];
+
+    board[randomCell.row][randomCell.col] =
+        Math.random() < 0.9 ? 2 : 4;
+}
+
+function renderBoard() {
+    boardElement.innerHTML = "";
+
+    for (let row = 0; row < SIZE; row++) {
+        for (let col = 0; col < SIZE; col++) {
+            const value = board[row][col];
+
+            const tile = document.createElement("div");
+
+            tile.className = value === 0
+                ? "tile empty"
+                : "tile";
+
+            tile.dataset.value = value;
+
+            tile.textContent = value === 0 ? "" : value;
+
+            boardElement.appendChild(tile);
+        }
+    }
+}
+
+function updateUI() {
+    scoreText.textContent = score;
+    bestScoreText.textContent = bestScore;
+    bestScoreSide.textContent = bestScore;
+
+    undoBtn.disabled = !previousState;
+
+    renderBoard();
+}
+
+function saveBestScore() {
+    if (score > bestScore) {
+        bestScore = score;
+
+        localStorage.setItem(
+            "arifaBest2048Score",
+            bestScore
+        );
+
+        bestScoreText.textContent = bestScore;
+        bestScoreSide.textContent = bestScore;
+    }
+}
+
+function saveLeaderboard() {
+    if (sessionSaved) return;
+
+    sessionSaved = true;
+
+    if (score <= 0) return;
+
+    try {
+        const profile = JSON.parse(
+            localStorage.getItem("arifaPlayerProfile") || "{}"
+        );
+
+        const playerName = profile.name || "Guest Player";
+
+        const gameScores = JSON.parse(
+            localStorage.getItem("arifaGameScores") || "[]"
+        );
+
+        gameScores.push({
+            player: playerName,
+            game: "2048",
+            score: score
+        });
+
+        localStorage.setItem(
+            "arifaGameScores",
+            JSON.stringify(gameScores)
+        );
+
+    } catch (error) {
+        console.log("Unable to save leaderboard score.", error);
+    }
+}
+
+function slideRow(row) {
+    let numbers = row.filter(value => value !== 0);
+
+    let points = 0;
+
+    for (let i = 0; i < numbers.length - 1; i++) {
+        if (numbers[i] === numbers[i + 1]) {
+            numbers[i] *= 2;
+            points += numbers[i];
+
+            numbers.splice(i + 1, 1);
+        }
+    }
+
+    while (numbers.length < SIZE) {
+        numbers.push(0);
+    }
+
+    return {
+        row: numbers,
+        points: points
+    };
+}
+
+function move(direction) {
+    if (gameOver) return;
+
+    if (won && !continueAfterWin) return;
+
+    const oldBoard = copyBoard(board);
+    const oldScore = score;
+
+    let gainedPoints = 0;
+
+    if (direction === "left" || direction === "right") {
+
+        for (let row = 0; row < SIZE; row++) {
+            let currentRow = [...board[row]];
+
+            if (direction === "right") {
+                currentRow.reverse();
+            }
+
+            const result = slideRow(currentRow);
+
+            currentRow = result.row;
+            gainedPoints += result.points;
+
+            if (direction === "right") {
+                currentRow.reverse();
+            }
+
+            board[row] = currentRow;
+        }
+
+    } else {
+
+        for (let col = 0; col < SIZE; col++) {
+
+            let currentColumn = [];
+
+            for (let row = 0; row < SIZE; row++) {
+                currentColumn.push(board[row][col]);
+            }
+
+            if (direction === "down") {
+                currentColumn.reverse();
+            }
+
+            const result = slideRow(currentColumn);
+
+            currentColumn = result.row;
+            gainedPoints += result.points;
+
+            if (direction === "down") {
+                currentColumn.reverse();
+            }
+
+            for (let row = 0; row < SIZE; row++) {
+                board[row][col] = currentColumn[row];
+            }
+        }
+    }
+
+    if (JSON.stringify(oldBoard) === JSON.stringify(board)) {
+        return;
+    }
+
+    previousState = {
+        board: oldBoard,
+        score: oldScore,
+        won: won,
+        continueAfterWin: continueAfterWin
+    };
+
+    score += gainedPoints;
+
+    addRandomTile();
+
+    if (!won && containsTarget()) {
+        won = true;
+
+        statusText.textContent =
+            "Congratulations! You reached 2048! 🎉";
+
+    } else if (isGameOver()) {
+        gameOver = true;
+
+        statusText.textContent =
+            "Game Over! No more moves available.";
+
+        saveLeaderboard();
+
+    } else {
+        statusText.textContent =
+            "Great move! Keep combining the numbers.";
+    }
+
+    saveBestScore();
+    updateUI();
+}
+
+function containsTarget() {
+    return board.some(row =>
+        row.some(value => value >= TARGET)
+    );
+}
+
+function isGameOver() {
+    // An empty cell means another move may be possible.
+    for (let row = 0; row < SIZE; row++) {
+        for (let col = 0; col < SIZE; col++) {
+            if (board[row][col] === 0) {
+                return false;
+            }
+        }
+    }
+
+    // Check adjacent horizontal and vertical tiles.
+    for (let row = 0; row < SIZE; row++) {
+        for (let col = 0; col < SIZE; col++) {
+
+            const value = board[row][col];
+
+            if (
+                col < SIZE - 1 &&
+                value === board[row][col + 1]
+            ) {
+                return false;
+            }
+
+            if (
+                row < SIZE - 1 &&
+                value === board[row + 1][col]
+            ) {
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
+
+function undoMove() {
+    if (!previousState) return;
+
+    board = copyBoard(previousState.board);
+    score = previousState.score;
+    won = previousState.won;
+    continueAfterWin = previousState.continueAfterWin;
+
+    gameOver = false;
+    sessionSaved = false;
+
+    previousState = null;
+
+    statusText.textContent = "Previous move restored.";
+
+    updateUI();
+}
+
+function handleKey(event) {
+    const keys = {
+        ArrowLeft: "left",
+        ArrowRight: "right",
+        ArrowUp: "up",
+        ArrowDown: "down"
+    };
+
+    if (!keys[event.key]) return;
+
+    event.preventDefault();
+
+    move(keys[event.key]);
+}
+
+function handleTouchStart(event) {
+    const touch = event.changedTouches[0];
+
+    touchStartX = touch.screenX;
+    touchStartY = touch.screenY;
+}
+
+function handleTouchEnd(event) {
+    const touch = event.changedTouches[0];
+
+    const differenceX = touch.screenX - touchStartX;
+    const differenceY = touch.screenY - touchStartY;
+
+    const minimumSwipe = 25;
+
+    if (
+        Math.abs(differenceX) < minimumSwipe &&
+        Math.abs(differenceY) < minimumSwipe
+    ) {
+        return;
+    }
+
+    if (Math.abs(differenceX) > Math.abs(differenceY)) {
+        move(differenceX > 0 ? "right" : "left");
+    } else {
+        move(differenceY > 0 ? "down" : "up");
+    }
+}
+
+document.addEventListener("keydown", handleKey);
+
+boardElement.addEventListener(
+    "touchstart",
+    handleTouchStart,
+    { passive: true }
+);
+
+boardElement.addEventListener(
+    "touchend",
+    handleTouchEnd,
+    { passive: true }
+);
+
+document.getElementById("newGameBtn")
+    .addEventListener("click", startNewGame);
+
+document.getElementById("restartBtn")
+    .addEventListener("click", startNewGame);
+
+undoBtn.addEventListener("click", undoMove);
+
+// After reaching 2048, ask whether the player wants to continue.
+statusText.addEventListener("click", () => {
+    if (won && !continueAfterWin) {
+        continueAfterWin = true;
+
+        statusText.textContent =
+            "You can continue playing! Try for a bigger number.";
+    }
+});
+
+startNewGame();
+</script>
+<script src="../js/storage.js"></script>
+<script src="../js/script.js"></script>
+</body>
+</html>

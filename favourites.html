@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Favourites | ARIFA GAME ZONE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #100D18;
+    color: #F7F1E8;
+}
+
+/* NAVBAR */
+
+header {
+    background: #08070C;
+    padding: 20px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(232,189,114,0.2);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    color: #E8BD72;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #F7F1E8;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #E8BD72;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 70px 8%;
+
+    background:
+        linear-gradient(rgba(16,13,24,0.72), rgba(16,13,24,0.95)),
+        url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1800&q=85');
+
+    background-position: center;
+    background-size: cover;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-tag {
+    display: inline-block;
+    color: #E8BD72;
+    border: 1px solid rgba(232,189,114,0.5);
+    padding: 9px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #E8BD72;
+}
+
+.hero p {
+    color: #D0C8BD;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* MAIN SECTION */
+
+.section {
+    padding: 75px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading small {
+    color: #E8BD72;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: #BFB6AA;
+    line-height: 1.7;
+}
+
+/* FAVOURITE COUNT */
+
+.favourite-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: #1C1725;
+    border: 1px solid rgba(232,189,114,0.2);
+    padding: 20px 25px;
+    border-radius: 10px;
+    margin-bottom: 35px;
+}
+
+.favourite-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+}
+
+.favourite-info span {
+    color: #E8BD72;
+    font-weight: 800;
+}
+
+/* GAME GRID */
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.game-card {
+    background: #1C1725;
+    border: 1px solid rgba(232,189,114,0.2);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.game-card:hover {
+    transform: translateY(-6px);
+    border-color: #E8BD72;
+}
+
+.game-image {
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+}
+
+.game-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.game-card:hover .game-image img {
+    transform: scale(1.08);
+}
+
+.heart-btn {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: #100D18;
+    color: #E8BD72;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.game-details {
+    padding: 22px;
+}
+
+.game-details h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    margin-bottom: 9px;
+}
+
+.game-details p {
+    color: #BFB6AA;
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 45px;
+}
+
+.game-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.category {
+    color: #E8BD72;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.play-btn {
+    background: #E8BD72;
+    color: #100D18;
+    padding: 10px 17px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    transition: 0.3s;
+}
+
+.play-btn:hover {
+    background: #F7F1E8;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    text-align: center;
+    background: #1C1725;
+    border: 1px solid rgba(232,189,114,0.2);
+    border-radius: 14px;
+    padding: 65px 20px;
+    display: none;
+}
+
+.empty-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.empty-state h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.empty-state p {
+    color: #BFB6AA;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.gold-btn {
+    display: inline-block;
+    background: #E8BD72;
+    color: #100D18;
+    padding: 13px 26px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 800;
+    margin-top: 22px;
+    transition: 0.3s;
+}
+
+.gold-btn:hover {
+    background: #F7F1E8;
+    transform: translateY(-3px);
+}
+
+/* FOOTER */
+
+footer {
+    background: #08070C;
+    padding: 30px 8%;
+    text-align: center;
+    border-top: 1px solid rgba(232,189,114,0.2);
+}
+
+footer p {
+    color: #BFB6AA;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+footer span {
+    color: #E8BD72;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .games-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+
+    header {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .nav-links {
+        gap: 12px 17px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .section {
+        padding: 50px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .favourite-info {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">ARIFA GAME ZONE</a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="games.html">Games</a>
+            <a href="categories.html">Categories</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="favourites.html" class="active">Favourites</a>
+            <a href="profile.html">Profile</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">YOUR PERSONAL GAME COLLECTION</span>
+
+        <h1>My <span>Favourites</span></h1>
+
+        <p>
+            Keep all your favourite games together.
+            Save the games you love and access them whenever
+            you want.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FAVOURITES SECTION -->
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <small>YOUR COLLECTION</small>
+
+        <h2>Favourite Games</h2>
+
+        <p>
+            Your selected games will appear in this collection.
+        </p>
+
+    </div>
+
+
+    <div class="favourite-info">
+
+        <h3>My Saved Games</h3>
+
+        <p>
+            Total Favourites:
+            <span id="favouriteCount">0</span>
+        </p>
+
+    </div>
+
+
+    <!-- GAME CARDS WILL APPEAR HERE -->
+
+    <div class="games-grid" id="favouriteGames">
+
+    </div>
+
+
+    <!-- EMPTY STATE -->
+
+    <div class="empty-state" id="emptyState">
+
+        <div class="empty-icon">🤍</div>
+
+        <h3>No Favourite Games Yet!</h3>
+
+        <p>
+            You haven't saved any games to your collection.
+            Visit our games library and click the heart button
+            to add your favourite games here.
+        </p>
+
+        <a href="games.html" class="gold-btn">
+            Explore Games →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 <span>ARIFA GAME ZONE.</span> All Rights Reserved.
+        <br>
+        Designed & Developed by <span>Arifa.</span>
+    </p>
+
+</footer>
+
+
+<script>
+
+/*
+Expected Local Storage format:
+
+[
+    {
+        id: "snake",
+        name: "Snake Game",
+        category: "Arcade",
+        description: "Enjoy the classic snake challenge.",
+        image: "image URL",
+        link: "games/snake.html"
+    }
+]
+
+Games page will save favourites in this format.
+*/
+
+const favouriteGames =
+    document.getElementById("favouriteGames");
+
+const favouriteCount =
+    document.getElementById("favouriteCount");
+
+const emptyState =
+    document.getElementById("emptyState");
+
+
+function getFavourites() {
+
+    try {
+
+        const saved =
+            JSON.parse(localStorage.getItem("arifaFavourites"));
+
+        return Array.isArray(saved) ? saved : [];
+
+    } catch (error) {
+
+        return [];
+
+    }
+
+}
+
+
+function displayFavourites() {
+
+    const games = getFavourites();
+
+    favouriteGames.innerHTML = "";
+
+    favouriteCount.textContent = games.length;
+
+    if (games.length === 0) {
+
+        emptyState.style.display = "block";
+        favouriteGames.style.display = "none";
+
+        return;
+
+    }
+
+    emptyState.style.display = "none";
+    favouriteGames.style.display = "grid";
+
+
+    games.forEach(game => {
+
+        const card = document.createElement("div");
+
+        card.className = "game-card";
+
+        const image = document.createElement("img");
+
+        image.src = game.image;
+        image.alt = game.name || "Favourite game";
+
+        image.onerror = function() {
+            this.src = "https://placehold.co/600x400/1C1725/E8BD72?text=Game";
+        };
+
+        const imageBox = document.createElement("div");
+
+        imageBox.className = "game-image";
+
+        const removeButton = document.createElement("button");
+
+        removeButton.className = "heart-btn";
+        removeButton.textContent = "♥";
+        removeButton.type = "button";
+        removeButton.title = "Remove from favourites";
+
+        removeButton.addEventListener("click", () => {
+            removeFavourite(game.id);
+        });
+
+        imageBox.appendChild(image);
+        imageBox.appendChild(removeButton);
+
+        const details = document.createElement("div");
+
+        details.className = "game-details";
+
+        const title = document.createElement("h3");
+        title.textContent = game.name || "Untitled Game";
+
+        const description = document.createElement("p");
+        description.textContent = game.description || "Enjoy this game.";
+
+        const actions = document.createElement("div");
+        actions.className = "game-actions";
+
+        const category = document.createElement("span");
+        category.className = "category";
+        category.textContent = game.category || "Game";
+
+        const playButton = document.createElement("a");
+        playButton.className = "play-btn";
+        playButton.textContent = "PLAY NOW →";
+        playButton.href = game.link || "games.html";
+
+        actions.appendChild(category);
+        actions.appendChild(playButton);
+
+        details.appendChild(title);
+        details.appendChild(description);
+        details.appendChild(actions);
+
+        card.appendChild(imageBox);
+        card.appendChild(details);
+
+        favouriteGames.appendChild(card);
+
+    });
+
+}
+
+
+function removeFavourite(id) {
+
+    const updatedGames = getFavourites().filter(
+        game => game.id !== id
+    );
+
+    localStorage.setItem(
+        "arifaFavourites",
+        JSON.stringify(updatedGames)
+    );
+
+    displayFavourites();
+
+}
+
+
+displayFavourites();
+
+</script>
+<script src="js/storage.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

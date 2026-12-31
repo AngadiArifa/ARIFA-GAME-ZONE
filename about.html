@@ -1,0 +1,1021 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | ARIFA GAME ZONE</title>
+
+    <meta name="description" content="Learn about ARIFA GAME ZONE, its founder, vision and mission to create an enjoyable online gaming experience.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #100D18;
+            color: #F7F1E8;
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #100D18;
+            border-bottom: 1px solid rgba(232,189,114,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            min-height: 82px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 800;
+            color: #E8BD72;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: #F7F1E8;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #F7F1E8;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #E8BD72;
+        }
+
+        .nav-button {
+            background: #E8BD72;
+            color: #100D18 !important;
+            padding: 11px 23px;
+            border-radius: 5px;
+            font-weight: 800 !important;
+        }
+
+        .nav-button:hover {
+            background: #F7D79E;
+        }
+
+        /* PAGE HERO */
+
+        .page-hero {
+            min-height: 370px;
+            display: flex;
+            align-items: center;
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    rgba(16,13,24,0.82),
+                    rgba(16,13,24,0.94)
+                ),
+                url('https://images.unsplash.com/photo-1565677338655-a5813e54e944?q=80&w=859&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .page-hero-content {
+            width: 100%;
+            padding: 70px 20px;
+        }
+
+        .page-label {
+            color: #E8BD72;
+            font-size: 12px;
+            letter-spacing: 4px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .page-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(40px, 6vw, 65px);
+            margin-bottom: 15px;
+        }
+
+        .page-hero h1 span {
+            color: #E8BD72;
+        }
+
+        .page-hero p {
+            color: #D2C9BD;
+            font-size: 15px;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        /* ABOUT INTRO */
+
+        .about-intro {
+            padding: 90px 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .about-image {
+            height: 420px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(232,189,114,0.3);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .section-label {
+            color: #E8BD72;
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: 800;
+            margin-bottom: 13px;
+        }
+
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 39px;
+            line-height: 1.3;
+            margin-bottom: 22px;
+        }
+
+        .about-text h2 span {
+            color: #E8BD72;
+        }
+
+        .about-text p {
+            color: #BFB6AA;
+            font-size: 14px;
+            margin-bottom: 17px;
+        }
+
+        .gold-line {
+            width: 75px;
+            height: 3px;
+            background: #E8BD72;
+            margin: 25px 0;
+        }
+
+        /* VISION AND MISSION */
+
+        .vision-section {
+            background: #171320;
+            padding: 85px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 39px;
+        }
+
+        .section-heading p {
+            color: #BFB6AA;
+            max-width: 650px;
+            margin: 12px auto 0;
+            font-size: 14px;
+        }
+
+        .vision-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+        }
+
+        .vision-card {
+            background: #211B2B;
+            padding: 38px;
+            border-radius: 9px;
+            border: 1px solid rgba(232,189,114,0.2);
+            transition: 0.3s;
+        }
+
+        .vision-card:hover {
+            transform: translateY(-6px);
+            border-color: #E8BD72;
+        }
+
+        .vision-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .vision-card h3 {
+            color: #E8BD72;
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin-bottom: 13px;
+        }
+
+        .vision-card p {
+            color: #BFB6AA;
+            font-size: 14px;
+        }
+
+        /* PLATFORM FEATURES */
+
+        .features-section {
+            padding: 90px 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: #1C1725;
+            padding: 30px;
+            border-radius: 8px;
+            border-top: 3px solid #E8BD72;
+        }
+
+        .feature-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            color: #E8BD72;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #BFB6AA;
+            font-size: 13px;
+        }
+
+        /* FOUNDER SECTION */
+
+        .founder-section {
+            background: #171320;
+            padding: 90px 0;
+        }
+
+        .founder-grid {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .founder-image {
+            width: 100%;
+            height: 430px;
+            overflow: hidden;
+            border-radius: 10px;
+            border: 2px solid #E8BD72;
+            background: #211B2B;
+        }
+
+        .founder-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .founder-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .founder-content h2 span {
+            color: #E8BD72;
+        }
+
+        .founder-role {
+            color: #E8BD72;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .founder-content p {
+            color: #BFB6AA;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .founder-name {
+            color: #F7F1E8;
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            margin-top: 25px;
+        }
+
+        /* CTA */
+
+        .cta-section {
+            padding: 80px 20px;
+            text-align: center;
+            background:
+                linear-gradient(
+                    rgba(16,13,24,0.9),
+                    rgba(16,13,24,0.95)
+                ),
+                url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=85');
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            color: #D2C9BD;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #E8BD72;
+            color: #100D18;
+            padding: 13px 27px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 800;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #F7D79E;
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #0B0910;
+            padding: 50px 0 20px;
+            border-top: 1px solid rgba(232,189,114,0.2);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 45px;
+            padding-bottom: 35px;
+        }
+
+        .footer-about p {
+            color: #BFB6AA;
+            font-size: 13px;
+            margin-top: 15px;
+            max-width: 350px;
+        }
+
+        .footer-column h3 {
+            color: #E8BD72;
+            font-size: 16px;
+            margin-bottom: 17px;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #BFB6AA;
+            font-size: 13px;
+            margin-bottom: 11px;
+            transition: 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: #E8BD72;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            color: #A69D92;
+            font-size: 12px;
+        }
+
+        .copyright span {
+            color: #E8BD72;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 950px) {
+
+            .navbar {
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 18px 0;
+            }
+
+            .nav-links {
+                gap: 18px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .about-grid {
+                gap: 35px;
+            }
+
+            .founder-grid {
+                grid-template-columns: 300px 1fr;
+                gap: 35px;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .navbar {
+                gap: 15px;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .nav-links {
+                gap: 13px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .nav-button {
+                padding: 8px 13px;
+            }
+
+            .about-grid,
+            .vision-grid,
+            .founder-grid,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                height: 280px;
+            }
+
+            .founder-image {
+                height: 350px;
+                max-width: 380px;
+                margin: auto;
+            }
+
+            .about-text h2,
+            .founder-content h2 {
+                font-size: 32px;
+            }
+
+            .section-heading h2 {
+                font-size: 30px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .cta-section h2 {
+                font-size: 29px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+                ARIFA <span>GAME ZONE</span>
+            </a>
+
+            <nav>
+
+                <ul class="nav-links">
+
+                    <li><a href="index.html">Home</a></li>
+
+                    <li><a href="about.html" class="active">About</a></li>
+
+                    <li><a href="games.html">Games</a></li>
+
+                    <li><a href="categories.html">Categories</a></li>
+
+                    <li><a href="leaderboard.html">Leaderboard</a></li>
+
+                    <li><a href="contact.html">Contact</a></li>
+
+                    <li><a href="games.html" class="nav-button">Play Now</a></li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- PAGE HERO -->
+
+    <section class="page-hero">
+
+        <div class="page-hero-content">
+
+            <div class="page-label">
+                GET TO KNOW US
+            </div>
+
+            <h1>
+                About <span>ARIFA GAME ZONE</span>
+            </h1>
+
+            <p>
+                Discover the story, purpose and vision behind
+                a platform created to make browser gaming
+                simple, enjoyable and accessible.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT INTRO -->
+
+    <section class="about-intro">
+
+        <div class="container about-grid">
+
+            <div class="about-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1000&q=85"
+                    alt="Gaming entertainment setup">
+
+            </div>
+
+
+            <div class="about-text">
+
+                <div class="section-label">
+                    OUR STORY
+                </div>
+
+                <h2>
+                    A Place Where
+                    <span>Gaming Meets Creativity</span>
+                </h2>
+
+                <div class="gold-line"></div>
+
+                <p>
+                    ARIFA GAME ZONE is an online browser gaming
+                    platform created to bring different types of
+                    entertaining and interactive games together
+                    in one convenient place.
+                </p>
+
+                <p>
+                    The platform is designed to offer a simple
+                    and enjoyable experience where visitors can
+                    explore games, test their skills and challenge
+                    their personal best scores.
+                </p>
+
+                <p>
+                    From classic arcade experiences to puzzles
+                    and racing challenges, ARIFA GAME ZONE aims
+                    to make gaming accessible directly through
+                    a web browser.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- VISION AND MISSION -->
+
+    <section class="vision-section">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <div class="section-label">
+                    OUR PURPOSE
+                </div>
+
+                <h2>
+                    Vision & Mission
+                </h2>
+
+                <p>
+                    Our purpose is to create a convenient,
+                    enjoyable and engaging online gaming experience.
+                </p>
+
+            </div>
+
+
+            <div class="vision-grid">
+
+
+                <div class="vision-card">
+
+                    <div class="vision-icon">🎯</div>
+
+                    <h3>Our Mission</h3>
+
+                    <p>
+                        Our mission is to provide an accessible
+                        gaming platform where visitors can enjoy
+                        different browser games, explore challenges
+                        and experience entertainment in a simple
+                        and user-friendly environment.
+                    </p>
+
+                </div>
+
+
+                <div class="vision-card">
+
+                    <div class="vision-icon">🌟</div>
+
+                    <h3>Our Vision</h3>
+
+                    <p>
+                        Our vision is to develop a creative online
+                        gaming destination that combines interactive
+                        entertainment, engaging designs and enjoyable
+                        gaming experiences for visitors.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PLATFORM FEATURES -->
+
+    <section class="features-section">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <div class="section-label">
+                    WHAT WE OFFER
+                </div>
+
+                <h2>
+                    Explore Our Platform
+                </h2>
+
+                <p>
+                    A collection of features designed to make
+                    your gaming experience enjoyable.
+                </p>
+
+            </div>
+
+
+            <div class="features-grid">
+
+
+                <div class="feature-card">
+
+                    <h3>Multiple Games</h3>
+
+                    <p>
+                        Explore different games including arcade,
+                        racing, puzzles, memory and classic challenges.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <h3>Easy Accessibility</h3>
+
+                    <p>
+                        Play supported games directly through
+                        your browser without installing separate
+                        gaming applications.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <h3>Score Tracking</h3>
+
+                    <p>
+                        Keep track of your personal best scores
+                        using browser-based storage.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <h3>Simple Navigation</h3>
+
+                    <p>
+                        Browse games and categories through a
+                        clean and organized website interface.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <h3>Interactive Experience</h3>
+
+                    <p>
+                        Enjoy responsive game controls and
+                        interactive browser-based entertainment.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <h3>Classic Design</h3>
+
+                    <p>
+                        Experience a premium dark interface
+                        with elegant gold details and a
+                        professional layout.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOUNDER SECTION -->
+
+    <section class="founder-section">
+
+        <div class="container founder-grid">
+
+
+            <div class="founder-image">
+
+                <img
+                    src="images/founder.jpg"
+                    alt="Founder of ARIFA GAME ZONE">
+
+            </div>
+
+
+            <div class="founder-content">
+
+                <div class="section-label">
+                    MEET THE CREATOR
+                </div>
+
+                <h2>
+                    The Person Behind
+                    <span>ARIFA GAME ZONE</span>
+                </h2>
+
+                <div class="founder-role">
+                    FOUNDER & WEBSITE DEVELOPER
+                </div>
+
+                <p>
+                    Hello! I am Arifa, the creator of ARIFA GAME ZONE.
+                    This platform represents my interest in website
+                    development, creative design and interactive
+                    browser-based applications.
+                </p>
+
+                <p>
+                    Through this project, I aim to bring different
+                    types of games together in a user-friendly
+                    environment while exploring web technologies
+                    such as HTML, CSS and JavaScript.
+                </p>
+
+                <p>
+                    ARIFA GAME ZONE is a project developed with
+                    creativity, learning and the goal of creating
+                    an enjoyable online gaming experience.
+                </p>
+
+                <div class="founder-name">
+                    Arifa
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta-section">
+
+        <div class="container">
+
+            <div class="section-label">
+                YOUR GAMING JOURNEY STARTS HERE
+            </div>
+
+            <h2>
+                Ready To Explore Our Games?
+            </h2>
+
+            <p>
+                Discover exciting games and enjoy playing
+                directly through your browser.
+            </p>
+
+            <a href="games.html" class="btn">
+                Explore Games
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-content">
+
+
+                <div class="footer-about">
+
+                    <a href="index.html" class="logo">
+                        ARIFA <span>GAME ZONE</span>
+                    </a>
+
+                    <p>
+                        A browser gaming platform created to bring
+                        entertainment, creativity and enjoyable
+                        gaming experiences together.
+                    </p>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h3>Quick Links</h3>
+
+                    <a href="index.html">Home</a>
+
+                    <a href="about.html">About Us</a>
+
+                    <a href="games.html">Games</a>
+
+                    <a href="categories.html">Categories</a>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h3>Explore</h3>
+
+                    <a href="leaderboard.html">Leaderboard</a>
+
+                    <a href="favourites.html">Favourites</a>
+
+                    <a href="profile.html">My Profile</a>
+
+                    <a href="contact.html">Contact</a>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="copyright">
+
+                <p>
+                    © 2026 ARIFA GAME ZONE.
+                    All Rights Reserved.
+                    <br>
+                    Designed & Developed by
+                    <span>Arifa</span>.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+<script src="js/storage.js"></script>
+<script src="js/script.js"></script>
+</body>
+
+</html>
