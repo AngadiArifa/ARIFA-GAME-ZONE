@@ -989,21 +989,126 @@ window.addEventListener("blur", stopMobileMove);
 });
 
 
-// Mobile controls
+
+// End game
+
+function endGame() {
+    gameRunning = false;
+    gameOver = true;
+
+    cancelAnimationFrame(animationId);
+    stopMobileMove();
+
+    if (score > bestScore) {
+        bestScore = score;
+        bestElement.textContent = bestScore;
+
+        try {
+            localStorage.setItem("arifaBestRacingScore", bestScore);
+        } catch (error) {
+            console.log("Could not save best score.");
+        }
+    }
+
+    saveLeaderboardScore();
+
+    statusElement.textContent = "Game Over! Your score: " + score;
+    startBtn.textContent = "Play Again";
+
+    drawGame();
+}
+
+// Keyboard controls
+
+document.addEventListener("keydown", function(event) {
+    const key = event.key.toLowerCase();
+
+    if (
+        key === "arrowleft" ||
+        key === "arrowright" ||
+        key === "a" ||
+        key === "d" ||
+        key === " "
+    ) {
+        event.preventDefault();
+    }
+
+    if (key === "arrowleft" || key === "a") {
+        movePlayer("left");
+    }
+
+    if (key === "arrowright" || key === "d") {
+        movePlayer("right");
+    }
+
+    if (key === " ") {
+        if (gameRunning) {
+            pauseGame();
+        } else if (!gameOver) {
+            startGame();
+        }
+    }
+});
+
+// Mobile Touch Controls
 
 const leftBtn = document.getElementById("leftBtn");
 const rightBtn = document.getElementById("rightBtn");
 
-leftBtn.addEventListener("pointerdown", function(event) {
-    event.preventDefault();
-    movePlayer("left");
-});
+let touchMoveInterval = null;
 
-rightBtn.addEventListener("pointerdown", function(event) {
+function startMobileMove(direction, event) {
     event.preventDefault();
-    movePlayer("right");
-});
 
+    stopMobileMove();
+
+    if (!gameRunning) return;
+
+    movePlayer(direction);
+
+    touchMoveInterval = setInterval(function() {
+        if (gameRunning) {
+            movePlayer(direction);
+            drawGame();
+        } else {
+            stopMobileMove();
+        }
+    }, 55);
+}
+
+function stopMobileMove() {
+    if (touchMoveInterval !== null) {
+        clearInterval(touchMoveInterval);
+        touchMoveInterval = null;
+    }
+}
+
+function setupTouchButton(button, direction) {
+    button.style.touchAction = "none";
+    button.style.userSelect = "none";
+    button.style.webkitUserSelect = "none";
+
+    button.addEventListener("pointerdown", function(event) {
+        if (button.setPointerCapture) {
+            button.setPointerCapture(event.pointerId);
+        }
+
+        startMobileMove(direction, event);
+    });
+
+    button.addEventListener("pointerup", stopMobileMove);
+    button.addEventListener("pointercancel", stopMobileMove);
+    button.addEventListener("lostpointercapture", stopMobileMove);
+}
+
+setupTouchButton(leftBtn, "left");
+setupTouchButton(rightBtn, "right");
+
+window.addEventListener("blur", stopMobileMove);
+
+document.addEventListener("visibilitychange", function() {
+    if (document.hidden) stopMobileMove();
+});
 
 // Button events
 

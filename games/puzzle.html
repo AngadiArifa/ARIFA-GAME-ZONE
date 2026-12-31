@@ -559,7 +559,16 @@ function renderBoard() {
         } else {
             button.textContent = number;
             button.setAttribute("aria-label", `Tile ${number}`);
-            button.addEventListener("click", () => moveTile(index));
+           // Mobile touch aur laptop mouse support
+button.style.touchAction = "manipulation";
+
+button.addEventListener("pointerup", function(event) {
+
+    event.preventDefault();
+
+    moveTile(index);
+
+});
             button.disabled = paused || gameWon;
         }
 

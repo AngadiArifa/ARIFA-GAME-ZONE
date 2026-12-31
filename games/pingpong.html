@@ -1136,22 +1136,40 @@ document.addEventListener("keyup", function(event) {
 });
 
 
+/* =====================================
+   PING PONG MOBILE TOUCH CONTROLS
+   Mobile buttons se paddle move karna
+===================================== */
 
-// Mobile Touch Controls - Fixed
+// Mobile buttons select karna
+const upBtn = document.getElementById("upBtn");
+const downBtn = document.getElementById("downBtn");
 
+
+// Mobile button controls setup karna
 function setupMobileButton(button, direction) {
 
-    if (!button) return;
+    // Button available hai ya nahi check karna
+    if (!button) {
+        console.warn("Mobile button not found:", direction);
+        return;
+    }
 
+    // Touch scrolling aur text selection rokna
     button.style.touchAction = "none";
     button.style.userSelect = "none";
     button.style.webkitUserSelect = "none";
 
+
+    // Button press hone par paddle move karna
     function press(event) {
+
         event.preventDefault();
 
+        // Game start hone ke baad hi movement allow karna
         if (!gameRunning) return;
 
+        // Touch ko button ke saath capture karna
         if (button.setPointerCapture) {
             button.setPointerCapture(event.pointerId);
         }
@@ -1165,32 +1183,57 @@ function setupMobileButton(button, direction) {
             downPressed = true;
             upPressed = false;
         }
+
     }
 
+
+    // Button release hone par movement rokna
     function release() {
+
         upPressed = false;
         downPressed = false;
+
     }
 
+
+    // Touch aur mouse events
     button.addEventListener("pointerdown", press);
     button.addEventListener("pointerup", release);
     button.addEventListener("pointercancel", release);
     button.addEventListener("lostpointercapture", release);
+
 }
 
-setupMobileButton(
-    document.getElementById("upBtn"),
-    "up"
-);
 
-setupMobileButton(
-    document.getElementById("downBtn"),
-    "down"
-);
+// Dono mobile buttons activate karna
+setupMobileButton(upBtn, "up");
+setupMobileButton(downBtn, "down");
+
+
+// Window se bahar jaane par movement stop karna
+window.addEventListener("blur", function() {
+
+    upPressed = false;
+    downPressed = false;
+
+});
+
+// Dono mobile buttons activate karna
+setupMobileButton(upBtn, "up");
+
+setupMobileButton(downBtn, "down");
 
 window.addEventListener("blur", function() {
     upPressed = false;
     downPressed = false;
+});
+
+// Window se bahar jaane par movement stop karna
+window.addEventListener("blur", function() {
+
+    upPressed = false;
+    downPressed = false;
+
 });
 
 // Buttons

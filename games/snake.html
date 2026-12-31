@@ -764,22 +764,28 @@ document.addEventListener("keydown", function(event) {
     }
 
 });
+/* =====================================
+   SNAKE MOBILE TOUCH CONTROLS
+   Mobile buttons se snake ki direction change
+===================================== */
 
-
-/* MOBILE TOUCH CONTROLS */
-
+// Mobile buttons select karna
 document.querySelectorAll(".arrow-btn").forEach(button => {
 
+    // Touch par unwanted text selection rokna
     button.style.touchAction = "none";
     button.style.userSelect = "none";
     button.style.webkitUserSelect = "none";
 
+    // Mobile touch aur laptop mouse press handle karna
     button.addEventListener("pointerdown", function(event) {
 
         event.preventDefault();
 
+        // Button ki direction read karna
         const dir = this.dataset.direction;
 
+        // Snake ki direction change karna
         if (dir === "up") {
             changeDirection({ x: 0, y: -1 });
         }
@@ -796,9 +802,6 @@ document.querySelectorAll(".arrow-btn").forEach(button => {
     });
 
 });
-
-});
-
 startBtn.addEventListener("click", startGame);
 
 pauseBtn.addEventListener("click", pauseGame);
