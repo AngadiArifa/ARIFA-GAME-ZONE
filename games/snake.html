@@ -765,29 +765,37 @@ document.addEventListener("keydown", function(event) {
 
 });
 
+
+/* MOBILE TOUCH CONTROLS */
+
 document.querySelectorAll(".arrow-btn").forEach(button => {
 
-    button.addEventListener("click", function() {
+    button.style.touchAction = "none";
+    button.style.userSelect = "none";
+    button.style.webkitUserSelect = "none";
+
+    button.addEventListener("pointerdown", function(event) {
+
+        event.preventDefault();
 
         const dir = this.dataset.direction;
 
         if (dir === "up") {
             changeDirection({ x: 0, y: -1 });
         }
-
         else if (dir === "down") {
             changeDirection({ x: 0, y: 1 });
         }
-
         else if (dir === "left") {
             changeDirection({ x: -1, y: 0 });
         }
-
         else if (dir === "right") {
             changeDirection({ x: 1, y: 0 });
         }
 
     });
+
+});
 
 });
 
